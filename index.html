@@ -587,7 +587,7 @@ let coreSub=-1;
 const coreText=b=>(b.t+" "+b.c+" "+b.i+" "+b.b.map(x=>x.join(" ")).join(" ")).toLowerCase();
 const coreTextB=b=>(b.title+" "+(b.author||"")+" "+(b.cite||"")+" "+(b.core?b.core.i+" "+b.core.b.map(x=>x.join(" ")).join(" "):"")+" "+(b.sum||"")).toLowerCase();
 function coreCard(b){const a=avail(b);
-  return `<div class="book core-b" data-bid="${b.id}" tabindex="0"><img src="${b.cover}" alt="ปก ${esc(b.title)}"><div class="b">${isNew(b)?'<span class="pill new" style="margin:0 0 4px">ใหม่</span>':""}<div class="t">${esc(b.title)}</div><div class="code">${esc(b.author||b.code||"")}</div><span class="pill ${a>0?"ok":"no"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</span></div></div>`;}
+  return `<div class="book core-b" data-bid="${b.id}" tabindex="0"><img loading="lazy" decoding="async" src="${b.cover}" alt="ปก ${esc(b.title)}"><div class="b">${isNew(b)?'<span class="pill new" style="margin:0 0 4px">ใหม่</span>':""}<div class="t">${esc(b.title)}</div><div class="code">${esc(b.author||b.code||"")}</div><span class="pill ${a>0?"ok":"no"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</span></div></div>`;}
 function renderCore(){
   if(!$("coreChips")) return;
   $("coreChips").innerHTML=[`<button type="button" data-sub="-1" class="${coreSub===-1?"on":""}">ทั้งหมด</button>`].concat(recentBooks().length?[`<button type="button" data-sub="-2" class="${coreSub===-2?"on":""}">หนังสือใหม่ <span>${recentBooks().length}</span></button>`]:[]).concat(CATS.map((c,i)=>`<button type="button" data-sub="${i}" class="${coreSub===i?"on":""}">${esc(CORE[i]?CORE[i].short:c)} <span>${BOOKS.filter(b=>b.cat===i).length}</span></button>`)).join("");
@@ -654,7 +654,7 @@ function renderStrips(){
   const nb=recentBooks(), na=recentAnn();
   const html=(!nb.length&&!na.length)?"":`<div class="card newbox"><div class="newbox-h"><b>มีของใหม่ในห้องสมุด</b><span class="small">ภายใน ${NEW_DAYS} วันล่าสุด</span></div>`+
     na.slice(0,3).map(a=>`<div class="notice info"><b>${esc(a.title)}</b> · ${esc(a.text)} <span class="small">(${fmt(new Date(a.date))})</span></div>`).join("")+
-    (nb.length?`<div class="newrow">`+nb.slice(0,8).map(b=>`<div class="nscard" data-bid="${b.id}" tabindex="0"><img src="${b.cover}" alt=""><div style="min-width:0"><span class="pill new">ใหม่</span><div class="t">${esc(b.title)}</div><div class="small">${esc(CATS[b.cat])}</div></div></div>`).join("")+`</div>`:"")+`</div>`;
+    (nb.length?`<div class="newrow">`+nb.slice(0,8).map(b=>`<div class="nscard" data-bid="${b.id}" tabindex="0"><img loading="lazy" decoding="async" src="${b.cover}" alt=""><div style="min-width:0"><span class="pill new">ใหม่</span><div class="t">${esc(b.title)}</div><div class="small">${esc(CATS[b.cat])}</div></div></div>`).join("")+`</div>`:"")+`</div>`;
   document.querySelectorAll("[data-strip]").forEach(el=>{el.innerHTML=html;});
 }
 const LINE_RX=/^https:\/\/(lin\.ee|line\.me|page\.line\.me)\/[^\s"'<>]+$/, SITE_RX=/^https?:\/\/[^\s"'<>]+$/, PUSH_RX=/^https:\/\/script\.google\.com\/[^\s"'<>]+$/;
@@ -758,7 +758,7 @@ const locOf=id=>L3()?L3().locs.find(l=>l.id===id):null;
 const phBtn=id=>{const g=L3()?L3().photoGroupOf(id):-1;return g<0?"":`<button class="btn soft" data-photo="${g}">ดูภาพจริงของจุดนี้</button>`;};
 const rowText=n=>n>=20?"แถวที่ 12 ฝั่งคอมพิวเตอร์ ขนานต่อจากชั้น 19 ชิดผนังด้านในสุด (ยาว 2 ตู้ ยื่นออกมาทางซ้าย)":`${n>=9?"ฝั่งผนังตรงข้ามประตู (ฝั่งคอมพิวเตอร์)":"ฝั่งผนังเดียวกับประตู (ฝั่งเคาน์เตอร์)"} แถวที่ ${n>=9?n-8:n} นับจากหน้าห้อง`;
 function bookItem(b){const a=avail(b);
-  return `<div class="shelf-item" data-open="${b.id}"><img src="${b.cover}" alt="" style="width:36px;height:54px;object-fit:cover;border-radius:5px"><div style="min-width:0"><div style="font-weight:600;font-size:14.5px;line-height:1.3">${esc(b.title)}</div><div class="code">${esc(b.code)}</div><div class="small">${shelfOf(b).sec?esc(CATS[b.cat]):`ชั้นวางที่ ${b.level}`} · <span style="color:${a>0?"var(--ok)":"var(--warn)"}">${a>0?`ว่าง ${a} เล่ม`:"ถูกยืมหมด"}</span></div></div></div>`;}
+  return `<div class="shelf-item" data-open="${b.id}"><img loading="lazy" decoding="async" src="${b.cover}" alt="" style="width:36px;height:54px;object-fit:cover;border-radius:5px"><div style="min-width:0"><div style="font-weight:600;font-size:14.5px;line-height:1.3">${esc(b.title)}</div><div class="code">${esc(b.code)}</div><div class="small">${shelfOf(b).sec?esc(CATS[b.cat]):`ชั้นวางที่ ${b.level}`} · <span style="color:${a>0?"var(--ok)":"var(--warn)"}">${a>0?`ว่าง ${a} เล่ม`:"ถูกยืมหมด"}</span></div></div></div>`;}
 const tagHTML=(s,big)=>`<div class="shelf-tag${s.sec?" sec":""}" style="background:${s.color}${big?`;width:44px;height:44px;font-size:${s.sec?16:20}px`:""}">${s.tag}</div>`;
 let searchRes=null, phOpen=false;
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("phbox"))phOpen=e.target.open;},true);
@@ -770,7 +770,7 @@ function coreInSec(sec){ // sec=0 → ทุกช่อง
   const subs=CATS.map((c,i)=>i).filter(i=>SHELVES[i].sec&&(!sec||SHELVES[i].sec===sec)); if(!subs.length) return "";
   return `<div class="grp">ตำราหลักทางการพยาบาล ปีการศึกษา 2569${sec?" ในช่องนี้":""}</div>`+subs.map(si=>{const bs=BOOKS.filter(b=>b.cat===si);
     return `<div class="core-mini"><div class="core-mini-h"><b>${esc(CATS[si])}</b><button type="button" class="linkbtn" data-gocore="${si}">ดูทั้งหมด ${bs.length} รายการ ›</button></div>`+
-    (sec?bs.slice(0,4).map(b=>{const a=avail(b);return `<div class="shelf-item" data-bid="${b.id}"><img src="${b.cover}" alt="" style="width:30px;height:44px;object-fit:cover;border-radius:4px;flex:none"><div style="min-width:0"><div style="font-weight:600;font-size:13.5px;line-height:1.3">${esc(b.title)}</div><div class="small" style="color:${a>0?"var(--ok)":"var(--warn)"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</div></div></div>`;}).join("")+(bs.length>4?`<div class="small" style="padding:2px 8px 6px">และอีก ${bs.length-4} รายการ</div>`:""):"")+`</div>`;}).join("");}
+    (sec?bs.slice(0,4).map(b=>{const a=avail(b);return `<div class="shelf-item" data-bid="${b.id}"><img loading="lazy" decoding="async" src="${b.cover}" alt="" style="width:30px;height:44px;object-fit:cover;border-radius:4px;flex:none"><div style="min-width:0"><div style="font-weight:600;font-size:13.5px;line-height:1.3">${esc(b.title)}</div><div class="small" style="color:${a>0?"var(--ok)":"var(--warn)"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</div></div></div>`;}).join("")+(bs.length>4?`<div class="small" style="padding:2px 8px 6px">และอีก ${bs.length-4} รายการ</div>`:""):"")+`</div>`;}).join("");}
 function renderPanel(){
   const p=$("shelfPanel"); if(!p||!ME) return;
   if(searchRes){const {q,list}=searchRes;
@@ -805,7 +805,7 @@ function renderPanel(){
      `<div class="grp">หมวดหนังสือ</div>`+
      SHELVES.map(s=>`<div class="shelf-item" data-sel="${s.id}">${tagHTML(s)}<div style="min-width:0"><div style="font-weight:600">${CATS[s.cat]}</div><div class="small">${s.where} · ${BOOKS.filter(b=>b.cat===s.cat).length} เล่ม</div></div></div>`).join("")+
      (places.length?`<div class="grp">จุดบริการ</div>`+places.map(l=>`<div class="shelf-item" data-sel="${l.id}"><span class="dot12" style="background:${l.color}"></span><div style="font-weight:600">${esc(l.name)}</div></div>`).join(""):"")+
-     (L3()&&L3().photos.length?`<details class="phbox"${phOpen?" open":""}><summary>ภาพจริงในห้องสมุด <span>(${L3().photos.filter(x=>!x.sign).length} จุด · กดเพื่อเปิด/ปิด)</span></summary><div class="ph-grid">`+L3().photos.map((p,i)=>p.sign?"":`<button type="button" data-photo="${i}"><img src="${p.thumb}" alt=""><span>${esc(p.title)}${p.count>1?` (${p.count} ภาพ)`:""}</span></button>`).join("")+`</div></details>`:"");}
+     (L3()&&L3().photos.length?`<details class="phbox"${phOpen?" open":""}><summary>ภาพจริงในห้องสมุด <span>(${L3().photos.filter(x=>!x.sign).length} จุด · กดเพื่อเปิด/ปิด)</span></summary><div class="ph-grid">`+L3().photos.map((p,i)=>p.sign?"":`<button type="button" data-photo="${i}"><img loading="lazy" decoding="async" src="${p.thumb}" alt=""><span>${esc(p.title)}${p.count>1?` (${p.count} ภาพ)`:""}</span></button>`).join("")+`</div></details>`:"");}
 }
 let searchHL="";
 function pickLoc(id,hl){searchRes=null;searchHL=hl||"";mapTarget=null;mapSel=id;if(L3())L3().select(id);renderPanel();if(innerWidth<=860)$("view3d").scrollIntoView({behavior:"smooth",block:"center"});}
@@ -842,7 +842,7 @@ function renderSearch(){
   const list=BOOKS.filter(b=>(!c||String(b.cat)===c)&&(!q||norm(b.title+b.code+b.author+b.id+(b.isbn||"")).includes(q)));
   $("resultMeta").textContent=`พบ ${list.length} รายการ`+(q?` สำหรับ “${$("q").value}”`:"");
   $("grid").innerHTML=list.length?list.map(b=>{const a=avail(b);
-    return `<div class="book" data-id="${b.id}" tabindex="0"><img src="${b.cover}" alt="ปก ${esc(b.title)}"><div class="b"><div class="t">${esc(b.title)}</div><div class="code">${esc(b.code)}</div><div class="loc">${locText(b)}</div><span class="pill ${a>0?"ok":"no"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</span></div></div>`;}).join("")
+    return `<div class="book" data-id="${b.id}" tabindex="0"><img loading="lazy" decoding="async" src="${b.cover}" alt="ปก ${esc(b.title)}"><div class="b"><div class="t">${esc(b.title)}</div><div class="code">${esc(b.code)}</div><div class="loc">${locText(b)}</div><span class="pill ${a>0?"ok":"no"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</span></div></div>`;}).join("")
     :`<div class="empty" style="grid-column:1/-1">ไม่พบหนังสือในระบบนี้<br><a class="btn soft" style="margin-top:12px" href="${opacUrl($("q").value)}" target="_blank" rel="noopener">ค้นต่อในระบบห้องสมุดวิทยาลัย</a></div>`;
 }
 $("grid").onclick=e=>{const c=e.target.closest(".book");if(c)openBook(c.dataset.id);};
@@ -860,7 +860,7 @@ function openBook(id){
   else main=`<button class="btn" id="resBtn">จองเพื่อยืม (รับเล่มภายใน 2 วัน)</button>`;
   const pdf=b.pdfUrl||(b.pdf?CFG.ebook:null);
   $("modal").innerHTML=`<button class="x" id="xBtn" aria-label="ปิด">×</button>
-   <div class="detail"><img src="${b.cover}" alt=""><div class="info">
+   <div class="detail"><img loading="lazy" decoding="async" src="${b.cover}" alt=""><div class="info">
     ${b.core?`<div class="small">ตำราหลัก · ${esc(CATS[b.cat])}${b.core.g?" · "+esc(b.core.g):""}</div>`:""}${b.dyn?`<div class="small"><span class="pill new" style="margin:0 6px 0 0">${isNew(b)?"หนังสือใหม่":"เพิ่มโดยบรรณารักษ์"}</span>${esc(CATS[b.cat])} · เพิ่มเมื่อ ${fmt(b.added)}</div>`:""}
     <h2 style="font-size:20px;line-height:1.35">${esc(b.title)}</h2>
     ${b.cite?`<div class="small" style="line-height:1.5;margin-top:4px">${esc(b.cite)}</div>`:""}
@@ -912,7 +912,7 @@ function rowHTML(l,btn){const b=book(l.b),dl=daysLeft(l);
   if(l.status==="returned") st=`<span class="pill ok">คืนแล้ว</span>`;
   const times=[l.res?`จอง ${fmtT(l.res)}`:"",l.out&&l.status!=="reserved"?`ยืม ${fmtT(l.out)}`:"",l.ret?`คืน ${fmtT(l.ret)}`:""].filter(Boolean).join(" · ");
   const who=ME.role==="staff"?`<div class="small">${nameOf(l)?`<b>${esc(nameOf(l))}</b> · `:""}รหัส ${esc(l.u)} · ชั้นปีที่ ${yearOf(l)}</div>`:"";
-  return `<div class="row"><img src="${b.cover}" alt=""><div class="grow"><div class="t">${esc(b.title)}</div>${who}<div class="small">${times}</div>${st}</div>${btn||""}</div>`;}
+  return `<div class="row"><img loading="lazy" decoding="async" src="${b.cover}" alt=""><div class="grow"><div class="t">${esc(b.title)}</div>${who}<div class="small">${times}</div>${st}</div>${btn||""}</div>`;}
 let loanYear=0;
 const stLabel=l=>l.status==="returned"?"คืนแล้ว":l.status==="reserved"?"รอรับ":daysLeft(l)<0?`เกินกำหนด ${-daysLeft(l)} วัน`:"กำลังยืม";
 function renderBorrowTable(){
@@ -1508,7 +1508,7 @@ const pv=(function(){
     '<div class="pv-bot"><p class="pv-d"></p><div class="pv-acts"><button type="button" class="pv-map">ดูตำแหน่งบนแผนผัง</button></div><div class="pv-strip"></div></div>';
   document.body.appendChild(el);
   const q=c=>el.querySelector(c), stage=q('.pv-stage'), img=q('.pv-img'), hint=q('.pv-hint'), strip=q('.pv-strip');
-  FLAT.forEach((f,i)=>{const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',PHOTO_GROUPS[f.gi].title+(f.n>1?' ภาพที่ '+(f.k+1):'')); b.innerHTML='<img alt="">'; b.firstChild.src=f.src; b.onclick=()=>show(i); strip.appendChild(b);});
+  FLAT.forEach((f,i)=>{const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',PHOTO_GROUPS[f.gi].title+(f.n>1?' ภาพที่ '+(f.k+1):'')); b.innerHTML='<img alt="" loading="lazy" decoding="async">'; b.firstChild.src=f.src; b.onclick=()=>show(i); strip.appendChild(b);});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur=0,tx=0,ty=0,z=1,zMin=1,s0=1,iw=1600,ih=739,W=1,H=1,auto=true,dir=1,lastT=0,raf=0,lastFocus=null,touched=false;
   function fit(){W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;iw=img.naturalWidth||iw;ih=img.naturalHeight||ih;s0=Math.max(W/iw,H/ih); zMin=(W<H||ih>iw)?Math.min(W/iw,H/ih)/s0:1;
