@@ -1,6 +1,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>แผนที่ห้องสมุดนักศึกษาพยาบาล (ต้นแบบ)</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/college-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -220,12 +222,20 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
 .ph-grid button:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
 .ph-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .ph-grid span{display:block;padding:5px 8px 7px;font-size:12.5px;line-height:1.35}
+.college-logo{width:116px;height:116px;object-fit:contain;display:block;margin:0 auto 10px}
+.college-name{text-align:center;font-size:13.5px;font-weight:600;color:var(--brand);margin:-4px 0 14px;line-height:1.4}
+.login-card h1{text-align:center}.login-card>.small{text-align:center}
+.hdr-logo{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
+.credit{text-align:center;font-size:12.5px;line-height:1.6;color:var(--muted,#6b7a76);padding:18px 16px 28px;border-top:1px solid var(--line,#e3e8e6);margin-top:8px}
+.credit b{color:var(--ink,#1f2d2a);font-weight:600}
+.login-credit{text-align:center;font-size:12px;line-height:1.55;color:var(--muted,#6b7a76);margin-top:16px;padding-top:12px;border-top:1px solid var(--line,#e3e8e6)}
 </style>
 
 <!-- ========== LOGIN ========== -->
 <section id="login">
   <div class="login-card">
-    <div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+    <img class="college-logo" src="img/college-logo.png" alt="ตราวิทยาลัยพยาบาลบรมราชชนนี ขอนแก่น">
+    <div class="college-name">วิทยาลัยพยาบาลบรมราชชนนี ขอนแก่น</div>
     <h1 style="font-size:22px">แผนที่ห้องสมุด</h1>
     <div class="small">ค้นหาตำแหน่งหนังสือ ยืม-คืน และสถิติการยืม (ต้นแบบ)</div>
     <div class="tabs-role" id="roleTabs">
@@ -244,12 +254,14 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
     </form>
     <div class="hint" id="hintStu">นักศึกษาชั้นปีที่ 1–4 ใช้<b>รหัสนักศึกษา 11 หลัก</b>ของตนเองเข้าสู่ระบบ ระบบจะรู้ชั้นปีให้อัตโนมัติ และนับสถิติการเข้าใช้ห้องสมุดแยกตามชั้นปี</div>
     <div class="hint" id="hintStaff" style="display:none"><b>บัญชีทดลองสำหรับบรรณารักษ์</b><br>รหัสผู้ใช้: admin · รหัสผ่าน: admin</div>
+    <div class="login-credit">พัฒนาเว็บไซต์โดย <b>นายวรพล นามจันดี</b><br>นักศึกษาพยาบาล รุ่นที่ 27<br>วิทยาลัยพยาบาลบรมราชชนนี ขอนแก่น</div>
   </div>
 </section>
 
 <!-- ========== APP ========== -->
 <section id="app">
   <header>
+    <img class="hdr-logo" src="img/college-logo.png" alt="ตราวิทยาลัย">
     <div>
       <h2 style="font-size:17px">แผนที่ห้องสมุด</h2>
       <div class="who" id="who"></div>
@@ -433,6 +445,7 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
       </div>
     </div>
   </main>
+  <footer class="credit">พัฒนาเว็บไซต์โดย <b>นายวรพล นามจันดี</b><br>นักศึกษาพยาบาล รุ่นที่ 27<br>วิทยาลัยพยาบาลบรมราชชนนี ขอนแก่น</footer>
 </section>
 
 <!-- modal -->
