@@ -229,6 +229,32 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
 .credit{text-align:center;font-size:12.5px;line-height:1.6;color:var(--muted,#6b7a76);padding:18px 16px 28px;border-top:1px solid var(--line,#e3e8e6);margin-top:8px}
 .credit b{color:var(--ink,#1f2d2a);font-weight:600}
 .login-credit{text-align:center;font-size:12px;line-height:1.55;color:var(--muted,#6b7a76);margin-top:16px;padding-top:12px;border-top:1px solid var(--line,#e3e8e6)}
+.rs{text-align:center;padding:4px 2px 2px}
+.rs-ico{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin:2px auto 10px}
+.rs-ico.q{background:#e7f1ee;color:var(--brand)}
+.rs-ico.ok{background:var(--brand);color:#fff;animation:rsPop .45s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 0 0 0 rgba(15,92,77,.35);animation:rsPop .45s cubic-bezier(.2,1.4,.4,1) both,rsRing 1.6s .3s ease-out 2}
+.rs-chk{stroke-dasharray:24;stroke-dashoffset:24;animation:rsDraw .45s .3s ease-out forwards}
+@keyframes rsPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes rsDraw{to{stroke-dashoffset:0}}
+@keyframes rsRing{0%{box-shadow:0 0 0 0 rgba(15,92,77,.35)}100%{box-shadow:0 0 0 18px rgba(15,92,77,0)}}
+@media (prefers-reduced-motion:reduce){.rs-ico.ok,.rs-chk{animation:none;stroke-dashoffset:0}}
+.rs-h{font-size:21px;margin:0}
+.rs-sub{color:var(--muted);margin:4px 0 14px;font-size:14.5px}
+.rs-id{font-size:16px;color:var(--ink);letter-spacing:.04em}
+.rs-book{display:flex;gap:12px;align-items:center;text-align:left;background:#f7f8f6;border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 0 12px}
+.rs-book img{width:54px;height:78px;object-fit:cover;border-radius:6px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.rs-bt{font-weight:600;line-height:1.35;margin-bottom:3px}
+.rs-meta{font-size:13px;color:var(--muted);line-height:1.5}
+.rs-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;text-align:left;font-size:14px;margin:0 0 12px}
+.rs-dl dt{color:var(--muted)}.rs-dl dd{margin:0}
+.rs-due{background:#fdf0e1;border-radius:14px;padding:12px;margin:0 0 12px;display:flex;flex-direction:column;gap:2px}
+.rs-due span{font-size:13px;color:var(--accent);font-weight:600}.rs-due b{font-size:17px}.rs-due small{color:var(--muted);font-size:12.5px}
+.rs-steps{text-align:left;margin:0 0 12px;padding:0;list-style:none;counter-reset:st}
+.rs-steps li{counter-increment:st;position:relative;padding:6px 0 6px 38px;font-size:14px;line-height:1.5}
+.rs-steps li::before{content:counter(st);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:#e7f1ee;color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:13px}
+.rs-note{font-size:12.5px;color:var(--muted);background:#f7f8f6;border-radius:10px;padding:8px 10px;text-align:left;line-height:1.5;margin-bottom:14px}
+.rs-act{display:flex;flex-direction:column;gap:8px}
+.rs-act .btn{width:100%}
 </style>
 
 <!-- ========== LOGIN ========== -->
@@ -890,7 +916,66 @@ function openBook(id){
   $("mask").classList.add("on"); $("modal").scrollTop=0;
   $("xBtn").onclick=closeM;
   $("mapBtn").onclick=()=>{closeM();locate(id);};
-  const r=$("resBtn"); if(r) r.onclick=()=>{LOANS.push({u:ME.id,nm:ME.name,y:ME.year,b:id,res:new Date(),out:null,due:d(2),ret:null,status:"reserved"});closeM();renderAll();toast("จองสำเร็จ — รับเล่มที่เคาน์เตอร์ภายใน 2 วัน");};
+  const r=$("resBtn"); if(r) r.onclick=()=>resConfirm(id);
+}
+/* ---------- หน้าจอยืนยัน + แจ้งผลการจอง ---------- */
+const RES_DAYS=2;
+const thDay=dt=>dt.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+function resBookCard(b){return `<div class="rs-book"><img src="${b.cover}" alt=""><div>
+  <div class="rs-bt">${esc(b.title)}</div>
+  ${b.code?`<div class="rs-meta">เลขเรียก <b class="code">${esc(b.code)}</b></div>`:""}
+  <div class="rs-meta">ตำแหน่ง <b style="color:var(--accent)">${locText(b)}</b></div></div></div>`;}
+function resConfirm(id){
+  const b=book(id), due=d(RES_DAYS), mine=LOANS.filter(l=>l.u===ME.id&&(l.status==="borrowed"||l.status==="reserved")).length;
+  $("modal").innerHTML=`<button class="x" id="xBtn" aria-label="ปิด">×</button>
+   <div class="rs">
+    <div class="rs-ico q" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+    <h2 class="rs-h">ยืนยันการจองหนังสือ</h2>
+    <p class="rs-sub">ตรวจสอบรายละเอียดก่อนกดยืนยัน</p>
+    ${resBookCard(b)}
+    <dl class="rs-dl">
+     <dt>ผู้จอง</dt><dd>${esc(ME.name)}${ME.year?` · ชั้นปีที่ ${ME.year}`:""}</dd>
+     <dt>รับเล่มภายใน</dt><dd><b>${thDay(due)}</b></dd>
+     <dt>สิทธิ์ยืม/จอง</dt><dd>ใช้ไปแล้ว ${mine} จาก ${MAX_LOANS} เล่ม (หลังจองนี้เหลือ ${Math.max(MAX_LOANS-mine-1,0)} เล่ม)</dd>
+    </dl>
+    <div class="rs-note">หากไม่มารับภายในเวลาที่กำหนด การจองจะหมดอายุ</div>
+    <div class="rs-act"><button class="btn" id="rsOk">ยืนยันการจอง</button><button class="btn ghost" id="rsNo">ยกเลิก</button></div>
+   </div>`;
+  $("modal").scrollTop=0;
+  $("xBtn").onclick=closeM; $("rsNo").onclick=()=>openBook(id);
+  $("rsOk").onclick=()=>{
+    const now=new Date(), rid="R"+now.getTime().toString(36).slice(-6).toUpperCase();
+    LOANS.push({u:ME.id,nm:ME.name,y:ME.year,b:id,res:now,out:null,due,ret:null,status:"reserved",rid});
+    renderAll(); resDone(id,rid,now,due);
+  };
+}
+function resDone(id,rid,now,due){
+  const b=book(id);
+  $("modal").innerHTML=`<button class="x" id="xBtn" aria-label="ปิด">×</button>
+   <div class="rs" role="status">
+    <div class="rs-ico ok" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="rs-chk" d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+    <h2 class="rs-h">จองสำเร็จ</h2>
+    <p class="rs-sub">หมายเลขการจอง <b class="code rs-id">${rid}</b></p>
+    <div class="rs-due"><span>มารับเล่มภายใน</span><b>${thDay(due)}</b><small>อีก ${RES_DAYS} วัน · จองเมื่อ ${fmtT(now)}</small></div>
+    ${resBookCard(b)}
+    <ol class="rs-steps">
+     <li><b>ไปที่ชั้นหนังสือ</b> ${locText(b)} กดปุ่ม “ดูตำแหน่งบนแผนที่” เพื่อนำทาง</li>
+     <li><b>นำเล่มไปที่เคาน์เตอร์ยืม–คืน</b> แจ้งชื่อ รหัสนักศึกษา และหมายเลขการจอง <b class="code">${rid}</b></li>
+     <li><b>รับเล่มและตรวจวันครบกำหนดคืน</b> ระบบจะแจ้งเตือนที่กระดิ่งเมื่อใกล้ครบกำหนด</li>
+    </ol>
+    <div class="rs-note">ดูหรือยกเลิกการจองได้ที่เมนู “${ME.role==="staff"?"การยืม-คืน":"การยืมของฉัน"}” · การจองในเว็บต้นแบบนี้บันทึกไว้ในเครื่องนี้ หากต้องการให้ห้องสมุดกันเล่มไว้ ให้จองผ่านระบบ ULibM ด้วย</div>
+    <div class="rs-act">
+     <button class="btn" id="rsMap">ดูตำแหน่งบนแผนที่</button>
+     <button class="btn soft" id="rsMine">ดูการจองของฉัน</button>
+     <a class="btn warm" href="${opacUrl(b.title)}" target="_blank" rel="noopener">จองผ่าน ULibM ↗</a>
+     <button class="btn ghost" id="rsClose">ปิด</button>
+    </div>
+   </div>`;
+  $("modal").scrollTop=0;
+  $("xBtn").onclick=closeM; $("rsClose").onclick=closeM;
+  $("rsMap").onclick=()=>{closeM();locate(id);};
+  $("rsMine").onclick=()=>{closeM();show("loans");};
+  toast("จองสำเร็จ · หมายเลข "+rid);
 }
 function closeM(){$("mask").classList.remove("on");}
 $("mask").onclick=e=>{if(e.target.id==="mask")closeM();};
@@ -923,7 +1008,7 @@ function rowHTML(l,btn){const b=book(l.b),dl=daysLeft(l);
   if(l.status==="borrowed") st=dl<0?`<span class="pill no">เกินกำหนด ${-dl} วัน</span>`:`<span class="pill ${dl<=REMIND_DAYS?"res":"ok"}">คืนภายใน ${fmt(l.due)} (อีก ${dl} วัน)</span>`;
   if(l.status==="reserved") st=`<span class="pill res">รอรับภายใน ${fmt(l.due)}</span>`;
   if(l.status==="returned") st=`<span class="pill ok">คืนแล้ว</span>`;
-  const times=[l.res?`จอง ${fmtT(l.res)}`:"",l.out&&l.status!=="reserved"?`ยืม ${fmtT(l.out)}`:"",l.ret?`คืน ${fmtT(l.ret)}`:""].filter(Boolean).join(" · ");
+  const times=[l.res?`จอง ${fmtT(l.res)}${l.rid?` · เลขที่ ${l.rid}`:""}`:"",l.out&&l.status!=="reserved"?`ยืม ${fmtT(l.out)}`:"",l.ret?`คืน ${fmtT(l.ret)}`:""].filter(Boolean).join(" · ");
   const who=ME.role==="staff"?`<div class="small">${nameOf(l)?`<b>${esc(nameOf(l))}</b> · `:""}รหัส ${esc(l.u)} · ชั้นปีที่ ${yearOf(l)}</div>`:"";
   return `<div class="row"><img loading="lazy" decoding="async" src="${b.cover}" alt=""><div class="grow"><div class="t">${esc(b.title)}</div>${who}<div class="small">${times}</div>${st}</div>${btn||""}</div>`;}
 let loanYear=0;
@@ -936,7 +1021,7 @@ function renderBorrowTable(){
     .sort((a,b)=>((b.out||b.res||0)-(a.out||a.res||0)));
   $("borrowMeta").textContent=list.length?`${list.length} รายการ`:"ยังไม่มีรายการยืมหรือจองตามเงื่อนไขนี้";
   $("borrowTable").innerHTML=list.length?`<tr><th>เวลายืม</th><th>ชื่อ–สกุล</th><th>รหัสนักศึกษา</th><th>ชั้นปี</th><th>หนังสือ</th><th>กำหนดคืน</th><th>เวลาคืน</th><th>สถานะ</th></tr>`+
-    list.map(l=>`<tr><td>${l.status==="reserved"?`<span class="small">จอง ${fmtT(l.res)}</span>`:fmtT(l.out)}</td><td>${esc(nameOf(l))||"-"}</td><td class="code" style="font-size:13.5px">${esc(l.u)}</td><td>ปีที่ ${yearOf(l)}</td><td>${esc(book(l.b).title)}</td><td>${fmt(l.due)}</td><td>${fmtT(l.ret)}</td><td>${stLabel(l)}</td></tr>`).join(""):"";
+    list.map(l=>`<tr><td>${l.status==="reserved"?`<span class="small">จอง ${fmtT(l.res)}${l.rid?`<br>เลขที่ ${l.rid}`:""}</span>`:fmtT(l.out)}</td><td>${esc(nameOf(l))||"-"}</td><td class="code" style="font-size:13.5px">${esc(l.u)}</td><td>ปีที่ ${yearOf(l)}</td><td>${esc(book(l.b).title)}</td><td>${fmt(l.due)}</td><td>${fmtT(l.ret)}</td><td>${stLabel(l)}</td></tr>`).join(""):"";
 }
 function renderLoans(){
   renderBorrowTable();
