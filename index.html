@@ -341,7 +341,7 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
       <div data-strip></div>
       <div class="core-hd"><h2>ตำราหลักทางการพยาบาล 5 สาขา</h2>
         <div class="small">ปีการศึกษา 2569 · ตำราทั้งหมดอยู่ที่มุมหนังสือตำราหลักทางการพยาบาล (ชั้นไม้เตี้ยใต้บอร์ดประชาสัมพันธ์ ขวามือเมื่อเข้าประตู) · กดที่ตำราเพื่ออ่านสาระสังเขป</div></div>
-      <div class="ulibm"><div><b>ยืมหนังสือผ่านระบบห้องสมุดวิทยาลัย (ULibM)</b><div class="small">ค้นหา จอง และยืมหนังสือได้ที่ <span class="mono">ulibm.bcnkk.ac.th</span></div></div><a class="btn" id="ulibmBtn" href="https://ulibm.bcnkk.ac.th/" target="_blank" rel="noopener">เปิดระบบยืมหนังสือ ↗</a></div>
+      <div class="ulibm"><div><b>ยืมหนังสือผ่านระบบห้องสมุดวิทยาลัย (ULibM)</b><div class="small">ค้นหา จอง และยืมหนังสือได้ที่ <span class="mono">ulibm.bcnkk.ac.th</span></div></div><a class="btn" id="ulibmBtn" href="https://ulibm.bcnkk.ac.th/?forcenomobile=yes" target="_blank" rel="noopener">เปิดระบบยืมหนังสือ ↗</a></div>
       <div class="chips" id="coreChips"></div>
       <form class="search" id="coreForm"><input id="cq" placeholder="ค้นหาชื่อตำรา ผู้แต่ง หรือหัวข้อในเนื้อหา เช่น ทารกแรกเกิด, ภาวะวิกฤต"></form>
       <div class="meta" id="coreMeta"></div>
@@ -490,11 +490,15 @@ const coreAuthor=c=>{const m=c.match(/^(.+?)\s*\((?:บ\.ก\.|Eds?\.)?\)?\.?\s*
 const CATS = CORE.map(s=>s.name);   // หมวด = 5 สาขาของตำราหลัก
 let CFG = {
   home:"https://ulibm.bcnkk.ac.th/",
-  opac:"https://ulibm.bcnkk.ac.th/",
+  opac:"https://ulibm.bcnkk.ac.th/advsearching.php?bool%5B%5D=%5B%5BAND%5D%5D&kw%5B%5D={q}&searchopt%5B%5D=kw",
   ebook:"https://www.google.com/search?q=e-book+%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%A5+pdf"
 };
 try{const s=localStorage.getItem("libcfg");if(s)CFG=Object.assign(CFG,JSON.parse(s));}catch(e){}
-if(/google\.com/.test(CFG.home))CFG.home="https://ulibm.bcnkk.ac.th/"; if(/google\.com/.test(CFG.opac))CFG.opac="https://ulibm.bcnkk.ac.th/";
+if(/google\.com/.test(CFG.home))CFG.home="https://ulibm.bcnkk.ac.th/";
+/* ลิงก์ค้นหาเดิมที่ชี้หน้าแรก ULibM (ไม่มี {q}) → เปลี่ยนเป็นลิงก์ค้นหาชื่อหนังสือ */
+if(/google\.com/.test(CFG.opac)||/^https:\/\/ulibm\.bcnkk\.ac\.th\/?(\?.*)?$/.test(CFG.opac))CFG.opac="https://ulibm.bcnkk.ac.th/advsearching.php?bool%5B%5D=%5B%5BAND%5D%5D&kw%5B%5D={q}&searchopt%5B%5D=kw";
+/* ULibM จะเปลี่ยนเป็นหน้าเวอร์ชันมือถือเองเมื่อเปิดจากโทรศัพท์ (ไม่มีผลค้นหา) — เติม forcenomobile=yes ให้เปิดหน้าแบบคอมพิวเตอร์เสมอ */
+function ulibDesktop(u){try{const x=new URL(u);if(x.hostname==="ulibm.bcnkk.ac.th"&&!x.searchParams.has("forcenomobile")){x.searchParams.set("forcenomobile","yes");return x.toString();}}catch(e){}return u;}
 
 /* ============ ข้อมูลตัวอย่าง (แทนที่ด้วยข้อมูลจริงของห้องสมุด) ============ */
 /* ผู้ใช้เจ้าหน้าที่ (ทดลอง) — นักศึกษาไม่มีรายชื่อ/ชื่อ-นามสกุลในหน้านี้ ตรวจรหัสผ่านค่าแฮช STU ด้านล่างแทน */
@@ -596,7 +600,7 @@ const active=b=>LOANS.filter(l=>l.b===b.id&&(l.status==="borrowed"||l.status==="
 const avail=b=>b.copies-active(b);
 const daysLeft=l=>Math.round((l.due-today)/DAY);
 function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2600);}
-function opacUrl(q){return CFG.opac.replace("{q}",encodeURIComponent(q));}
+function opacUrl(q){q=String(q||"").replace(/[:;()\[\]"“”]/g," ").replace(/\s+/g," ").trim().slice(0,80);return ulibDesktop(CFG.opac.replace("{q}",encodeURIComponent(q)));}
 
 /* ============ login ============ */
 $("roleTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.dataset.role;
@@ -1078,7 +1082,7 @@ $("useCsv").onclick=()=>{const log=readLog(); const csv="﻿เวลา,ชั�
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="library-usage.csv";document.body.appendChild(a);a.click();a.remove();}catch(e){toast("ส่งออกไม่สำเร็จ");}};
 /* links */
 function renderLinks(){
-  $("linkBtns").innerHTML=`<a class="btn" href="${CFG.home}" target="_blank" rel="noopener">ระบบห้องสมุดวิทยาลัย (ULibM) — ค้นหา จอง และยืมหนังสือ ↗</a>
+  $("linkBtns").innerHTML=`<a class="btn" href="${esc(ulibDesktop(CFG.home))}" target="_blank" rel="noopener">ระบบห้องสมุดวิทยาลัย (ULibM) — ค้นหา จอง และยืมหนังสือ ↗</a>
    <div class="small" style="text-align:center">${esc(CFG.home)}</div>
    <a class="btn warm" href="${CFG.ebook}" target="_blank" rel="noopener">คลังหนังสือ PDF / E-book</a>`;
   $("cfgCard").style.display=ME.role==="staff"?"":"none";
