@@ -139,6 +139,13 @@ dt{color:var(--muted)}dd{margin:0}
 #m3joy{position:absolute;right:16px;bottom:16px;width:108px;height:108px;border-radius:50%;background:var(--m3panel);border:1.5px solid var(--line);opacity:.93;touch-action:none;cursor:grab;box-shadow:0 4px 16px rgba(0,0,0,.16)}
 #m3joy::before{content:"เดิน";position:absolute;top:7px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted);pointer-events:none}
 #m3joy-k{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--brand);pointer-events:none}
+#m3found{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);display:flex;gap:10px;align-items:center;background:#fff;border:2.5px solid #f2601c;border-radius:14px;padding:7px 12px 7px 8px;box-shadow:0 6px 20px rgba(0,0,0,.18);pointer-events:none;z-index:2}
+#m3found[hidden]{display:none}
+#m3found b{display:block;color:#f2601c;font-size:14.5px;line-height:1.3}
+#m3found-d{font-size:13px;font-weight:600;line-height:1.35;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62vw}
+#m3found-k{font-size:12px;color:var(--brand);line-height:1.35}
+#m3found .mf-ar{flex:none;width:38px;height:38px;border-radius:50%;background:#f2601c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;transition:transform .15s linear}
+#m3found.here .mf-ar{background:var(--ok,#1f8a4c)}
 #m3walkhint{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);text-align:center;font-size:12.5px;color:var(--ink);background:var(--m3panel);border:1px solid var(--line);border-radius:12px;padding:5px 12px;pointer-events:none}
 #view3d.walk #m3card{max-width:min(340px,calc(100% - 150px))}
 @media(min-width:861px){#view3d:not(.walk) #m3card{display:none}}
@@ -344,6 +351,7 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
               <h4 id="m3card-t"></h4><p id="m3card-d"></p><p class="route" id="m3card-r"></p>
               <button type="button" id="m3card-go" class="go" hidden>พาเดินไปที่นี่</button>
             </div>
+            <div id="m3found" hidden><div class="mf-ar" id="m3found-a">➤</div><div style="min-width:0"><b id="m3found-t"></b><div id="m3found-d"></div><div id="m3found-k"></div></div></div>
             <div id="m3walkhint" hidden>ลากบนภาพเพื่อมองรอบตัว · ใช้จอยสติ๊กหรือปุ่ม W A S D เพื่อเดิน</div>
             <div id="m3joy" hidden aria-label="จอยสติ๊กสำหรับเดิน"><div id="m3joy-k"></div></div>
             <div id="m3err" hidden>โหลดแผนผัง 3 มิติไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง</div>
@@ -1751,11 +1759,26 @@ function foundCallout(loc,f){
       c.fillStyle='#1d2b2b';c.font='600 30px '+F;c.fillText(rw.l,58,y);y+=40;});});
   const sp=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:false,depthWrite:false,toneMapped:false,sizeAttenuation:false}));
   sp.center.set(.5,0); sp.renderOrder=10; sp.userData.found=true; sp.userData.ar=W/H;
-  const b=loc.box; sp.position.set(X(b[0]),(loc.h||1.8)+1.65,Z(b[1])); sizeCallout(sp); selGroup.add(sp); return sp;}
-function sizeCallout(sp){const vw=view.clientWidth||400, vh=view.clientHeight||400, px=Math.min(300,vw*.66), P=1/Math.tan(camera.fov*Math.PI/360);
+  const b=loc.box; sp.userData.y=(loc.h||1.8)+1.65; sp.position.set(X(b[0]),sp.userData.y,Z(b[1])); sizeCallout(sp); selGroup.add(sp); return sp;}
+function sizeCallout(sp){const vw=view.clientWidth||400, vh=view.clientHeight||400, wk=walk.on, px=wk?Math.min(230,vw*.5):Math.min(300,vw*.66), P=1/Math.tan(camera.fov*Math.PI/360);
+  sp.position.y=sp.userData.y+(wk?-1.15:0);
   const sx=px*2/(P*vh), sy=sx/sp.userData.ar; sp.scale.set(sx,sy,1);
   // ถ้าป้ายล้นขอบบนของภาพ (ชนแถบปุ่ม) เลื่อนป้ายลงมาให้อ่านได้ครบ
-  const a=sp.position.clone().project(camera), hN=sy*P, top=1-2*64/vh; sp.center.y=a.y+hN>top?Math.min(.9,(a.y+hN-top)/hN):0;}
+  const a=sp.position.clone().project(camera), hN=sy*P, top=1-2*(wk?120:64)/vh; sp.visible=a.z<1&&!(wk&&hudHere); sp.center.y=a.y+hN>top?Math.min(.9,(a.y+hN-top)/hN):0;}
+/* ป้ายนำทางตอนเดินชม: บอกชั้นที่ค้นเจอ ระยะทาง และลูกศรชี้ทิศ */
+let hudKey='', hudHere=false;
+function walkFoundHud(){const el=$('m3found'), loc=foundFor&&walk.on?LOCS.find(l=>l.id===foundFor.id):null;
+  if(!loc||!loc.box){if(!el.hidden){el.hidden=true;hudKey='';}return;}
+  const tx=X(loc.box[0]), tz=Z(loc.box[1]), dx=tx-camera.position.x, dz=tz-camera.position.z, dist=Math.hypot(Math.max(Math.abs(dx)-S(loc.box[2])/2,0),Math.max(Math.abs(dz)-S(loc.box[3])/2,0));
+  const v=new T.Vector3(tx,camera.position.y,tz).applyMatrix4(camera.matrixWorldInverse), ang=Math.atan2(v.x,-v.z);
+  const here=dist<1.3; hudHere=here; const it=(foundFor.f.items||[])[0]||{}, key=foundFor.id+'|'+(here?'h':Math.round(dist));
+  if(key!==hudKey){hudKey=key;
+    $('m3found-t').textContent=(here?'ถึงแล้ว! หนังสืออยู่ที่ ':'พบที่นี่ · ')+(loc.kind==='shelf'?'ชั้นหนังสือที่ '+loc.n:loc.name);
+    $('m3found-d').textContent=(it.t||'')+((foundFor.f.items||[]).length>1?' และอีก '+(foundFor.f.items.length-1)+' หัวข้อ':'');
+    $('m3found-k').textContent=(it.cn&&it.cn!==it.t?'เลขเรียก '+it.cn+' · ':'')+(here?'ดูป้ายหัวชั้น แล้วหาตามเลขเรียก':'อีกประมาณ '+Math.max(1,Math.round(dist))+' เมตร');
+    el.classList.toggle('here',here); $('m3found-a').textContent=here?'✓':'➤'; $('m3walkhint').hidden=true;}
+  if(!here) $('m3found-a').style.transform='rotate('+(ang*180/Math.PI-90).toFixed(1)+'deg)'; else $('m3found-a').style.transform='';
+  el.hidden=false;}
 function select(id,fromUser,found){
   clearSel(); current=id; const loc=LOCS.find(l=>l.id===id);
   if(found&&loc) foundFor={id,f:found}; else if(!foundFor||foundFor.id!==id) foundFor=null;
@@ -1905,7 +1928,7 @@ let prevT=0;
   if(pathPts) dots.forEach(d=>{d.position.copy(along(still?d.userData.o:(t*.22+d.userData.o)%1)); d.position.y=.12;});
   selMat.opacity=still?.3:.24+Math.sin(t*3)*.08;
   if(walk.on) stepWalk(dt); else controls.update();
-  selGroup.children.forEach(o=>{if(o.userData.found)sizeCallout(o);});
+  selGroup.children.forEach(o=>{if(o.userData.found)sizeCallout(o);}); walkFoundHud();
   cutaway(); INTRO.tick(now||0);
   if(view.clientWidth) renderer.render(scene,camera); requestAnimationFrame(loop);
 })(0);
