@@ -211,6 +211,22 @@ textarea:focus{outline:2px solid var(--brand);border-color:transparent}
 .sign-r+.sign-r{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .sign-cn{font-weight:600;font-size:13.5px;color:var(--brand);font-variant-numeric:tabular-nums}
 .sign ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45}
+#mapFound{background:#fff;border:2px solid var(--brand);border-radius:12px;padding:10px 12px;margin:0 0 10px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.mf-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--muted,#5b6f6a);margin-bottom:6px}
+.mf-x{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:inherit;padding:2px 6px}
+.mf-it{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;cursor:pointer;border:1px solid var(--line);margin-top:6px;background:#fbfdfc}
+.mf-it:hover{background:#eef7f4}
+.mf-n{flex:none;width:46px;height:46px;border-radius:10px;background:#0f5c4d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:19px;line-height:1}
+.mf-n small{font-size:10px;font-weight:500;margin-bottom:2px}
+.mf-t{font-weight:700;font-size:15px;line-height:1.3}
+.mf-l{list-style:none;margin:4px 0 0;padding:0;font-size:13.5px;line-height:1.45}
+.mf-l li{margin-top:3px}
+.mf-l .cn{display:block;font-size:12px;color:var(--brand);font-variant-numeric:tabular-nums}
+.mf-go{font-size:12.5px;color:var(--brand);font-weight:600;margin-top:4px}
+mark{background:#fde2c8;color:inherit;border-radius:3px;padding:0 2px}
+.found{border:2px solid #e8a04f;background:#fff8f0;border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.found-h{font-size:13px;color:#a05a14;font-weight:600}
+.found-t{font-size:17px;font-weight:700;margin:2px 0 6px;line-height:1.35}
 .sign mark{background:#fdeadc;color:inherit;border-radius:3px;padding:0 2px}
 details.phbox{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 details.phbox summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:14.5px}
@@ -310,6 +326,7 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
         <input id="mq" placeholder="ค้นหาหนังสือ หัวข้อ เลขเรียก หรือเลขชั้น">
         <button class="btn">นำทาง</button>
       </form>
+      <div id="mapFound" hidden></div>
       <div class="meta">แผนผัง 3 มิติ · ลากเพื่อหมุน แตะชั้นหนังสือเพื่อดูว่ามีเล่มใดอยู่บ้าง · กด “ภาพจริง” เพื่อแสดงไอคอนกล้องบนแผนผัง · กด “เดินชม” เพื่อเดินเข้าห้องสมุด</div>
       <div class="mapwrap">
         <div class="card" style="padding:10px">
@@ -835,7 +852,9 @@ function renderPanel(){
     const tag=isShelf?`<div class="shelf-tag" style="background:${ss[0]?ss[0].color:"#5b6f6a"}">${n}</div>`:isSec?`<div class="shelf-tag sec" style="background:${loc.color}">ช${loc.sec}</div>`:`<span class="dot12" style="background:${loc&&loc.color||"#5b6f6a"}"></span>`;
     const extra=isSec?`<div class="small" style="margin:-2px 0 8px">ชั้นไม้เตี้ยใต้บอร์ดประชาสัมพันธ์ ช่องที่ ${loc.sec} นับจากฝั่งประตูทางเข้า</div>`+
       (isSec&&!CORE.some(s=>s.sec===loc.sec)?`<div class="small" style="margin:0 0 6px">รายชื่อตำราของช่องนี้ยังไม่ได้นำเข้าระบบ ค้นหาได้ในระบบห้องสมุดวิทยาลัย (ULibM)</div>`:"")+(loc.examples&&loc.examples.length?`<div class="grp">ตัวอย่างหนังสือที่เห็นในภาพจริง</div><div class="small" style="margin-bottom:6px">${loc.examples.map(esc).join(" · ")}</div>`:"")+coreInSec(loc.sec):(loc&&loc.id==="nursing"?coreInSec(0):"");
-    p.innerHTML=`<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">${tag}<div><b>${esc(name)}</b><div class="small">${esc(det)}</div></div></div>${extra}
+    const fh=isShelf&&searchHL?signHits(n,searchHL):[];
+    const found=fh.length?`<div class="found"><div class="found-h">🔎 ผลการค้นหา “${esc(searchQ||searchHL)}”</div><div class="found-t">อยู่ที่ ชั้นหนังสือที่ ${n}${signOf(n)?` · หมวด ${esc(signOf(n).t)}`:""}</div><ul class="mf-l">${fh.map(h=>`<li>📖 ${hlText(h.t,searchHL)}<span class="cn">เลขเรียก ${esc(h.cn)}</span></li>`).join("")}</ul><div class="small" style="margin-top:6px">📍 ${esc(rowText(n))}</div></div>`:"";
+    p.innerHTML=found+`<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">${tag}<div><b>${esc(name)}</b><div class="small">${esc(det)}</div></div></div>${extra}
      ${isShelf?`<div class="grp">ป้ายหมวดของชั้นนี้</div>`+signHTML(n,searchHL)+`<div class="grp">หนังสือในระบบยืม–คืน</div>`:""}
      ${isShelf?(list.map(bookItem).join("")||'<div class="small">หนังสือในชั้นนี้ยังไม่ได้นำเข้าระบบยืม–คืน ค้นหาได้ในระบบห้องสมุดวิทยาลัย (ULibM)</div>'):""}
      <div class="actions">${phBtn(mapSel)}${!loc||loc.approach?`<button class="btn warm" data-walk="${mapSel}">พาเดินไปที่นี่ (3 มิติ)</button>`:""}<button class="btn ghost" id="clearMap">ดูทั้งหมด</button></div>`;}
@@ -850,7 +869,11 @@ function renderPanel(){
      (places.length?`<div class="grp">จุดบริการ</div>`+places.map(l=>`<div class="shelf-item" data-sel="${l.id}"><span class="dot12" style="background:${l.color}"></span><div style="font-weight:600">${esc(l.name)}</div></div>`).join(""):"")+
      (L3()&&L3().photos.length?`<details class="phbox"${phOpen?" open":""}><summary>ภาพจริงในห้องสมุด <span>(${L3().photos.filter(x=>!x.sign).length} จุด · กดเพื่อเปิด/ปิด)</span></summary><div class="ph-grid">`+L3().photos.map((p,i)=>p.sign?"":`<button type="button" data-photo="${i}"><img loading="lazy" decoding="async" src="${p.thumb}" alt=""><span>${esc(p.title)}${p.count>1?` (${p.count} ภาพ)`:""}</span></button>`).join("")+`</div></details>`:"");}
 }
-let searchHL="";
+let searchHL="", searchQ="";
+const hlText=(t,hl)=>{if(!hl)return esc(t);const i=t.toLowerCase().indexOf(hl);return i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+hl.length))+"</mark>"+esc(t.slice(i+hl.length));};
+function signHits(n,hl){const g=signOf(n);if(!g||!hl)return[];const out=[];
+  g.r.forEach(r=>{if(r.r.toLowerCase().includes(hl))out.push({t:r.r,cn:r.r});r.i.forEach(t=>{if(t.toLowerCase().includes(hl))out.push({t,cn:r.r});});});
+  if(!out.length&&g.t.toLowerCase().includes(hl))out.push({t:"หมวด "+g.t,cn:g.r.map(r=>r.r).join(" · ")||"-"});return out;}
 function pickLoc(id,hl){searchRes=null;searchHL=hl||"";mapTarget=null;mapSel=id;if(L3())L3().select(id);renderPanel();if(innerWidth<=860)$("view3d").scrollIntoView({behavior:"smooth",block:"center"});}
 function locate(id){searchRes=null;searchHL="";mapTarget=id;mapSel=null;show("map");if(L3())L3().select(shelfOf(book(id)).id);renderPanel();}
 window.onLib3DReady=()=>{window.Lib3D.onSelect=id=>{searchRes=null;searchHL="";mapTarget=null;mapSel=id;renderPanel();};renderPanel();};
@@ -861,20 +884,38 @@ $("shelfPanel").onclick=e=>{const t=e.target.closest("[data-open],[data-sel],[da
   else if(t.dataset.walk){if(L3()){L3().walkTo(t.dataset.walk);$("view3d").scrollIntoView({behavior:"smooth",block:"center"});}else toast("แผนผัง 3 มิติยังโหลดไม่สำเร็จ");}
   else if(t.dataset.sel)pickLoc(t.dataset.sel,searchRes?searchHL:"");
   else openBook(t.dataset.open);};
-$("mapSearch").onsubmit=e=>{e.preventDefault();const q=norm($("mq").value);if(!q)return;
-  const hit=BOOKS.find(b=>norm(b.title+b.code+b.id+(b.isbn||"")).includes(q));
-  if(hit){locate(hit.id);return;}
-  const raw=$("mq").value.trim().toLowerCase(), num=/^\d+$/.test(raw)?+raw:0;
-  if(num>=1&&num<=20){pickLoc("s"+num);return;}
-  const res=[];
+function mapFind(rawIn){const raw=rawIn.trim().toLowerCase(), q=norm(rawIn), res=[]; if(!raw) return res;
+  BOOKS.filter(b=>norm(b.title+b.code+b.id+(b.isbn||"")).includes(q)).slice(0,6).forEach(b=>{const s=shelfOf(b);
+    res.push({book:b.id,n:s.n||0,sec:s.sec||0,name:b.title,where:locText(b),hits:[{t:b.title,cn:b.code}]});});
   if(L3()){const S=L3().signs||{};
-    Object.keys(S).forEach(k=>{const g=S[k], all=[g.t].concat(...g.r.map(r=>[r.r].concat(r.i))), hits=all.filter(t=>t.toLowerCase().includes(raw));
-      if(hits.length) res.push({id:"s"+k,n:+k,name:`ชั้นหนังสือที่ ${k} · หมวด ${g.t}`,hits});});
-    L3().locs.filter(l=>(l.kind==="place"||l.kind==="section")&&(l.name+" "+(l.keys||"")).toLowerCase().includes(raw)).forEach(l=>res.push({id:l.id,name:l.name,color:l.color,hits:[l.kind==="section"?l.subjects.join(" · "):(l.detail||"")]}));}
-  if(false) CORE.forEach(s=>s.books.forEach(b=>{ if(b.t.toLowerCase().includes(raw)) res.push({id:"n"+s.sec,name:`ตำราหลัก: ${b.t}`,color:"#c0567a",hits:[`${s.name} · มุมตำราหลัก ช่องที่ ${s.sec}`]}); }));
-  if(res.length===1)pickLoc(res[0].id,raw);
-  else if(res.length>1){searchRes={q:$("mq").value.trim(),list:res};searchHL=raw;mapTarget=null;mapSel=null;if(L3())L3().select(null);renderPanel();}
-  else toast("ไม่พบหนังสือหรือตำแหน่งนี้ในห้องสมุด ลองค้นในระบบของวิทยาลัย");};
+    Object.keys(S).sort((a,b)=>a-b).forEach(k=>{const h=signHits(+k,raw); if(h.length) res.push({id:"s"+k,n:+k,name:`ชั้นหนังสือที่ ${k} · หมวด ${S[k].t}`,where:rowText(+k),hits:h});});
+    L3().locs.filter(l=>(l.kind==="place"||l.kind==="section")&&(l.name+" "+(l.keys||"")+" "+(l.subjects||[]).join(" ")).toLowerCase().includes(raw)).forEach(l=>res.push({id:l.id,sec:l.sec||0,name:l.name,where:l.kind==="section"?"มุมตำราหลักทางการพยาบาล":(l.detail||""),hits:l.kind==="section"?l.subjects.filter(t=>t.toLowerCase().includes(raw)).map(t=>({t,cn:"ช่องที่ "+l.sec})):[]}));}
+  return res.filter(x=>!x.book).concat(res.filter(x=>x.book));}
+function renderFound(rawIn){const box=$("mapFound"), raw=rawIn.trim().toLowerCase();
+  if(raw.length<2){box.hidden=true;box.innerHTML="";return [];}
+  const res=mapFind(rawIn);
+  box.innerHTML=`<div class="mf-h"><span>${res.length?`พบ <b>${res.length}</b> ตำแหน่งที่มี “${esc(rawIn.trim())}” · แตะเพื่อดูบนแผนผัง`:`ไม่พบ “${esc(rawIn.trim())}” ในป้ายหมวดของห้องสมุด`}</span><button type="button" class="mf-x" data-mfx aria-label="ปิด">×</button></div>`+
+    (res.length?res.slice(0,8).map((x,i)=>`<div class="mf-it" data-mf="${i}">${x.n?`<div class="mf-n"><small>ชั้นที่</small>${x.n}</div>`:x.sec?`<div class="mf-n" style="background:#c0567a"><small>ช่องที่</small>${x.sec}</div>`:`<div class="mf-n" style="background:#5b6f6a">📍</div>`}<div style="min-width:0"><div class="mf-t">${x.book?"📕 "+hlText(x.name,raw):esc(x.name)}</div>`+
+      (x.book?`<div class="small">📍 ${[x.where,x.hits[0].cn].filter(Boolean).map(esc).join(" · ")}</div>`:`<ul class="mf-l">${x.hits.slice(0,4).map(h=>`<li>📖 ${hlText(h.t,raw)}${h.cn&&h.cn!==h.t?`<span class="cn">เลขเรียก ${esc(h.cn)}</span>`:""}</li>`).join("")}${x.hits.length>4?`<li class="small">และอีก ${x.hits.length-4} หัวข้อ</li>`:""}</ul>${x.where?`<div class="small">📍 ${esc(x.where)}</div>`:""}`)+
+      `<div class="mf-go">ดูตำแหน่งบนแผนผัง ›</div></div></div>`).join("")+(res.length>8?`<div class="small" style="margin-top:6px">และอีก ${res.length-8} ตำแหน่ง พิมพ์คำให้เจาะจงขึ้น</div>`:""):
+      `<div class="small">ลองพิมพ์คำอื่น หรือค้นในระบบห้องสมุดวิทยาลัย <a href="${esc(opacUrl(rawIn))}" target="_blank" rel="noopener">ค้นใน ULibM ›</a></div>`);
+  box.hidden=false; box._res=res; box._raw=raw; return res;}
+function goFound(x,raw){searchQ=$("mq").value.trim();
+  if(x.book){locate(x.book);}else pickLoc(x.id,raw);
+  if(innerWidth<=860)setTimeout(()=>scrollToEl($("shelfPanel")),80);}
+function scrollToEl(el){const off=$("nav")?$("nav").getBoundingClientRect().bottom:0;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off-10,behavior:"smooth"});}
+let mfT=0;
+$("mq").addEventListener("input",()=>{clearTimeout(mfT);mfT=setTimeout(()=>renderFound($("mq").value),250);});
+$("mapFound").onclick=e=>{const box=$("mapFound");
+  if(e.target.closest("[data-mfx]")){box.hidden=true;return;}
+  const it=e.target.closest("[data-mf]"); if(it&&box._res) goFound(box._res[+it.dataset.mf],box._raw);};
+$("mapSearch").onsubmit=e=>{e.preventDefault();const v=$("mq").value, raw=v.trim().toLowerCase();if(!raw)return;
+  const num=/^\d+$/.test(raw)?+raw:0;
+  if(num>=1&&num<=20){$("mapFound").hidden=true;searchQ="";pickLoc("s"+num);return;}
+  const res=renderFound(v);
+  if(res.length===1)goFound(res[0],raw);
+  else if(!res.length)toast("ไม่พบหนังสือหรือตำแหน่งนี้ในห้องสมุด ลองค้นในระบบของวิทยาลัย");
+  else scrollToEl($("mapFound"));};
 
 /* search */
 $("cq").oninput=renderCore;$("coreForm").onsubmit=e=>{e.preventDefault();renderCore();};
