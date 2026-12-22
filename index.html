@@ -295,7 +295,7 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
     <img class="college-logo" src="img/college-logo.png" alt="ตราวิทยาลัยพยาบาลบรมราชชนนี ขอนแก่น">
     <div class="college-name">วิทยาลัยพยาบาลบรมราชชนนี ขอนแก่น</div>
     <h1 style="font-size:22px">แผนที่ห้องสมุด</h1>
-    <div class="small">ค้นหาตำแหน่งหนังสือ ยืม-คืน และสถิติการยืม (ต้นแบบ)</div>
+    <div class="small">ค้นหาตำแหน่งหนังสือ และสถิติการเข้าใช้ (ต้นแบบ)</div>
     <div class="tabs-role" id="roleTabs">
       <button class="on" data-role="student">นักศึกษา</button>
       <button data-role="staff">อาจารย์ / บรรณารักษ์</button>
@@ -424,8 +424,8 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
         <div style="margin-top:10px"><button class="btn soft" id="pctCsv" type="button">ส่งออกตารางร้อยละ (CSV / Excel)</button></div>
       </div>
       <div class="kpis" id="kpis"></div>
-      <div class="card"><h3 style="font-size:17px">จำนวนครั้งการยืม แยกตามชั้นปี</h3><div class="small" id="statsNote"></div><div class="bars" id="yearBars"></div></div>
-      <div class="card"><h3 style="font-size:17px">หนังสือที่ถูกยืมมากที่สุด</h3><div class="bars" id="topBars"></div></div>
+      <div class="card" id="loanYearCard"><h3 style="font-size:17px">จำนวนครั้งการยืม แยกตามชั้นปี</h3><div class="small" id="statsNote"></div><div class="bars" id="yearBars"></div></div>
+      <div class="card" id="topCard"><h3 style="font-size:17px">หนังสือที่ถูกยืมมากที่สุด</h3><div class="bars" id="topBars"></div></div>
       <div class="card" id="staffTable" style="display:none"><h3 style="font-size:17px;margin-bottom:8px">รายการยืมทั้งหมด</h3><div style="overflow-x:auto"><table id="allLoans"></table></div></div>
     </div>
     <!-- college links -->
@@ -523,6 +523,7 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
 
 <script>
 /* ============ ตั้งค่า ============ */
+const LOANS_ON = false;      // ปิดระบบยืม–คืนในเว็บ (ให้ยืมผ่าน ULibM อย่างเดียว) · เปลี่ยนเป็น true เพื่อเปิดกลับ
 const LOAN_DAYS = 7;          // จำนวนวันยืม
 const MAX_LOANS = 5;          // ยืมได้สูงสุดต่อคน
 const REMIND_DAYS = 2;        // แจ้งเตือนก่อนครบกำหนดกี่วัน
@@ -673,7 +674,7 @@ let coreSub=-1;
 const coreText=b=>(b.t+" "+b.c+" "+b.i+" "+b.b.map(x=>x.join(" ")).join(" ")).toLowerCase();
 const coreTextB=b=>(b.title+" "+(b.author||"")+" "+(b.cite||"")+" "+(b.core?b.core.i+" "+b.core.b.map(x=>x.join(" ")).join(" "):"")+" "+(b.sum||"")).toLowerCase();
 function coreCard(b){const a=avail(b);
-  return `<div class="book core-b" data-bid="${b.id}" tabindex="0"><img loading="lazy" decoding="async" src="${b.cover}" alt="ปก ${esc(b.title)}"><div class="b">${isNew(b)?'<span class="pill new" style="margin:0 0 4px">ใหม่</span>':""}<div class="t">${esc(b.title)}</div><div class="code">${esc(b.author||b.code||"")}</div><span class="pill ${a>0?"ok":"no"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</span></div></div>`;}
+  return `<div class="book core-b" data-bid="${b.id}" tabindex="0"><img loading="lazy" decoding="async" src="${b.cover}" alt="ปก ${esc(b.title)}"><div class="b">${isNew(b)?'<span class="pill new" style="margin:0 0 4px">ใหม่</span>':""}<div class="t">${esc(b.title)}</div><div class="code">${esc(b.author||b.code||"")}</div>${LOANS_ON?`<span class="pill ${a>0?"ok":"no"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</span>`:`<span class="pill ok">มี ${b.copies} เล่ม</span>`}</div></div>`;}
 function renderCore(){
   if(!$("coreChips")) return;
   $("coreChips").innerHTML=[`<button type="button" data-sub="-1" class="${coreSub===-1?"on":""}">ทั้งหมด</button>`].concat(recentBooks().length?[`<button type="button" data-sub="-2" class="${coreSub===-2?"on":""}">หนังสือใหม่ <span>${recentBooks().length}</span></button>`]:[]).concat(CATS.map((c,i)=>`<button type="button" data-sub="${i}" class="${coreSub===i?"on":""}">${esc(CORE[i]?CORE[i].short:c)} <span>${BOOKS.filter(b=>b.cat===i).length}</span></button>`)).join("");
@@ -755,7 +756,7 @@ function lineMessage(){const u=unsentItems(), s=SET(); if(!u.books.length&&!u.an
   const L=["📚 ห้องสมุดวิทยาลัยพยาบาลบรมราชชนนี ขอนแก่น"];
   if(u.ann.length){L.push("");u.ann.forEach(a=>L.push(`📢 ${a.title}`,a.text));}
   if(u.books.length){L.push("","หนังสือใหม่เข้าห้องสมุด");u.books.forEach(b=>L.push(`• ${b.title}`+(b.author?` — ${b.author}`:"")+`\n   ${CATS[b.cat]} · มุมตำราหลัก ช่องที่ ${(SHELVES[b.cat]||{}).sec||"-"} · ${b.copies} เล่ม`));}
-  if(s.site) L.push("","ดูตำแหน่งบนแผนผังและจองยืม:",s.site);
+  if(s.site) L.push("","ดูตำแหน่งบนแผนผัง:",s.site);
   return L.join("\n");}
 function markSent(){const u=unsentItems();u.books.forEach(b=>LOCAL.sent.push(b.id));u.ann.forEach(a=>LOCAL.sent.push(a.id));LOCAL.sent=LOCAL.sent.slice(-500);saveLocalUpd();}
 function renderLineAdmin(){ if(!$("lineMsg")) return; const s=SET(), m=lineMessage(), u=unsentItems();
@@ -824,7 +825,7 @@ rebuildUpdates(); loadRemoteUpdates(); setInterval(loadRemoteUpdates,300000);
 /* ============ app ============ */
 function startApp(){
   $("who").textContent=ME.role==="staff"?ME.name:`${ME.name} · รหัส ${ME.id} · ชั้นปีที่ ${ME.year}`;
-  const tabs=[["map","แผนที่ห้องสมุด"],["core","ค้นหาตำราหลัก 5 สาขา"],["loans",ME.role==="staff"?"การยืม-คืน":"การยืมของฉัน"],["stats","สถิติ"],["links","ยืมผ่านระบบห้องสมุด (ULibM)"]];
+  const tabs=[["map","แผนที่ห้องสมุด"],["core","ค้นหาตำราหลัก 5 สาขา"],...(LOANS_ON?[["loans",ME.role==="staff"?"การยืม-คืน":"การยืมของฉัน"]]:[]),...(LOANS_ON||ME.role==="staff"?[["stats","สถิติ"]]:[]),["links","ยืมผ่านระบบห้องสมุด (ULibM)"]];
   if(ME.role==="staff")tabs.push(["add","อัปเดตข้อมูล"]);
   $("nav").innerHTML=tabs.map(t=>`<button data-v="${t[0]}">${t[1]}</button>`).join("");
   $("nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v);};
@@ -844,7 +845,7 @@ const locOf=id=>L3()?L3().locs.find(l=>l.id===id):null;
 const phBtn=id=>{const g=L3()?L3().photoGroupOf(id):-1;return g<0?"":`<button class="btn soft" data-photo="${g}">ดูภาพจริงของจุดนี้</button>`;};
 const rowText=n=>n>=20?"แถวที่ 12 ฝั่งคอมพิวเตอร์ ขนานต่อจากชั้น 19 ชิดผนังด้านในสุด (ยาว 2 ตู้ ยื่นออกมาทางซ้าย)":`${n>=9?"ฝั่งผนังตรงข้ามประตู (ฝั่งคอมพิวเตอร์)":"ฝั่งผนังเดียวกับประตู (ฝั่งเคาน์เตอร์)"} แถวที่ ${n>=9?n-8:n} นับจากหน้าห้อง`;
 function bookItem(b){const a=avail(b);
-  return `<div class="shelf-item" data-open="${b.id}"><img loading="lazy" decoding="async" src="${b.cover}" alt="" style="width:36px;height:54px;object-fit:cover;border-radius:5px"><div style="min-width:0"><div style="font-weight:600;font-size:14.5px;line-height:1.3">${esc(b.title)}</div><div class="code">${esc(b.code)}</div><div class="small">${shelfOf(b).sec?esc(CATS[b.cat]):`ชั้นวางที่ ${b.level}`} · <span style="color:${a>0?"var(--ok)":"var(--warn)"}">${a>0?`ว่าง ${a} เล่ม`:"ถูกยืมหมด"}</span></div></div></div>`;}
+  return `<div class="shelf-item" data-open="${b.id}"><img loading="lazy" decoding="async" src="${b.cover}" alt="" style="width:36px;height:54px;object-fit:cover;border-radius:5px"><div style="min-width:0"><div style="font-weight:600;font-size:14.5px;line-height:1.3">${esc(b.title)}</div><div class="code">${esc(b.code)}</div><div class="small">${shelfOf(b).sec?esc(CATS[b.cat]):`ชั้นวางที่ ${b.level}`}${LOANS_ON?` · <span style="color:${a>0?"var(--ok)":"var(--warn)"}">${a>0?`ว่าง ${a} เล่ม`:"ถูกยืมหมด"}</span>`:` · มี ${b.copies} เล่ม`}</div></div></div>`;}
 const tagHTML=(s,big)=>`<div class="shelf-tag${s.sec?" sec":""}" style="background:${s.color}${big?`;width:44px;height:44px;font-size:${s.sec?16:20}px`:""}">${s.tag}</div>`;
 let searchRes=null, phOpen=false;
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("phbox"))phOpen=e.target.open;},true);
@@ -856,7 +857,7 @@ function coreInSec(sec){ // sec=0 → ทุกช่อง
   const subs=CATS.map((c,i)=>i).filter(i=>SHELVES[i].sec&&(!sec||SHELVES[i].sec===sec)); if(!subs.length) return "";
   return `<div class="grp">ตำราหลักทางการพยาบาล ปีการศึกษา 2569${sec?" ในช่องนี้":""}</div>`+subs.map(si=>{const bs=BOOKS.filter(b=>b.cat===si);
     return `<div class="core-mini"><div class="core-mini-h"><b>${esc(CATS[si])}</b><button type="button" class="linkbtn" data-gocore="${si}">ดูทั้งหมด ${bs.length} รายการ ›</button></div>`+
-    (sec?bs.slice(0,4).map(b=>{const a=avail(b);return `<div class="shelf-item" data-bid="${b.id}"><img loading="lazy" decoding="async" src="${b.cover}" alt="" style="width:30px;height:44px;object-fit:cover;border-radius:4px;flex:none"><div style="min-width:0"><div style="font-weight:600;font-size:13.5px;line-height:1.3">${esc(b.title)}</div><div class="small" style="color:${a>0?"var(--ok)":"var(--warn)"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</div></div></div>`;}).join("")+(bs.length>4?`<div class="small" style="padding:2px 8px 6px">และอีก ${bs.length-4} รายการ</div>`:""):"")+`</div>`;}).join("");}
+    (sec?bs.slice(0,4).map(b=>{const a=avail(b);return `<div class="shelf-item" data-bid="${b.id}"><img loading="lazy" decoding="async" src="${b.cover}" alt="" style="width:30px;height:44px;object-fit:cover;border-radius:4px;flex:none"><div style="min-width:0"><div style="font-weight:600;font-size:13.5px;line-height:1.3">${esc(b.title)}</div><div class="small" style="color:${!LOANS_ON||a>0?"var(--ok)":"var(--warn)"}">${!LOANS_ON?`มี ${b.copies} เล่ม`:a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</div></div></div>`;}).join("")+(bs.length>4?`<div class="small" style="padding:2px 8px 6px">และอีก ${bs.length-4} รายการ</div>`:""):"")+`</div>`;}).join("");}
 function renderPanel(){
   const p=$("shelfPanel"); if(!p||!ME) return;
   if(searchRes){const {q,list}=searchRes;
@@ -869,7 +870,7 @@ function renderPanel(){
     p.innerHTML=`<div class="small">ตำแหน่งหนังสือ</div><h3 style="font-size:17px;line-height:1.35;margin:2px 0 8px">${esc(b.title)}</h3>
      <div style="display:flex;gap:10px;align-items:center">${tagHTML(s,true)}<div><b>${locText(b)}</b><div class="small">หมวด${CATS[s.cat]} · ${esc(b.code)}</div></div></div>
      <ol class="steps">${steps}</ol>${s.n?`<div class="grp">ป้ายหมวดของชั้นนี้</div>`+signHTML(s.n):""}
-     <div class="actions"><button class="btn" data-open="${b.id}">ดูรายละเอียด / จองยืม</button><button class="btn warm" data-walk="${s.id}">พาเดินไปที่${s.sec?"ช่องนี้":"ชั้นนี้"} (3 มิติ)</button>${phBtn(s.id)}<button class="btn ghost" id="clearMap">ล้างเส้นทาง</button></div>`;}
+     <div class="actions"><button class="btn" data-open="${b.id}">${LOANS_ON?"ดูรายละเอียด / จองยืม":"ดูรายละเอียดหนังสือ"}</button><button class="btn warm" data-walk="${s.id}">พาเดินไปที่${s.sec?"ช่องนี้":"ชั้นนี้"} (3 มิติ)</button>${phBtn(s.id)}<button class="btn ghost" id="clearMap">ล้างเส้นทาง</button></div>`;}
   else if(mapSel&&(locOf(mapSel)||SHELVES.some(x=>x.id===mapSel))){
     const loc=locOf(mapSel), ss=SHELVES.filter(x=>x.id===mapSel), isShelf=/^s\d+$/.test(mapSel), isSec=!!(loc&&loc.kind==="section"), n=isShelf?+mapSel.slice(1):0;
     const list=BOOKS.filter(b=>ss.some(s=>s.cat===b.cat)).sort((a,b)=>a.cat-b.cat||a.level-b.level);
@@ -881,8 +882,8 @@ function renderPanel(){
     const fh=isShelf&&searchHL?signHits(n,searchHL):[];
     const found=fh.length?`<div class="found"><div class="found-h">🔎 ผลการค้นหา “${esc(searchQ||searchHL)}”</div><div class="found-t">อยู่ที่ ชั้นหนังสือที่ ${n}${signOf(n)?` · หมวด ${esc(signOf(n).t)}`:""}</div><ul class="mf-l">${fh.map(h=>`<li>📖 ${hlText(h.t,searchHL)}<span class="cn">เลขเรียก ${esc(h.cn)}</span></li>`).join("")}</ul><div class="small" style="margin-top:6px">📍 ${esc(rowText(n))}</div></div>`:"";
     p.innerHTML=found+`<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">${tag}<div><b>${esc(name)}</b><div class="small">${esc(det)}</div></div></div>${extra}
-     ${isShelf?`<div class="grp">ป้ายหมวดของชั้นนี้</div>`+signHTML(n,searchHL)+`<div class="grp">หนังสือในระบบยืม–คืน</div>`:""}
-     ${isShelf?(list.map(bookItem).join("")||'<div class="small">หนังสือในชั้นนี้ยังไม่ได้นำเข้าระบบยืม–คืน ค้นหาได้ในระบบห้องสมุดวิทยาลัย (ULibM)</div>'):""}
+     ${isShelf?`<div class="grp">ป้ายหมวดของชั้นนี้</div>`+signHTML(n,searchHL)+`<div class="grp">${LOANS_ON?"หนังสือในระบบยืม–คืน":"ตำราในระบบของชั้นนี้"}</div>`:""}
+     ${isShelf?(list.map(bookItem).join("")||'<div class="small">รายชื่อหนังสือในชั้นนี้ยังไม่ได้นำเข้าระบบ ค้นหาได้ในระบบห้องสมุดวิทยาลัย (ULibM)</div>'):""}
      <div class="actions">${phBtn(mapSel)}${!loc||loc.approach?`<button class="btn warm" data-walk="${mapSel}">พาเดินไปที่นี่ (3 มิติ)</button>`:""}<button class="btn ghost" id="clearMap">ดูทั้งหมด</button></div>`;}
   else{
     const places=L3()?L3().locs.filter(l=>l.kind==="place"):[], secs=L3()?L3().locs.filter(l=>l.kind==="section"):[];
@@ -954,7 +955,7 @@ function renderSearch(){
   const list=BOOKS.filter(b=>(!c||String(b.cat)===c)&&(!q||norm(b.title+b.code+b.author+b.id+(b.isbn||"")).includes(q)));
   $("resultMeta").textContent=`พบ ${list.length} รายการ`+(q?` สำหรับ “${$("q").value}”`:"");
   $("grid").innerHTML=list.length?list.map(b=>{const a=avail(b);
-    return `<div class="book" data-id="${b.id}" tabindex="0"><img loading="lazy" decoding="async" src="${b.cover}" alt="ปก ${esc(b.title)}"><div class="b"><div class="t">${esc(b.title)}</div><div class="code">${esc(b.code)}</div><div class="loc">${locText(b)}</div><span class="pill ${a>0?"ok":"no"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</span></div></div>`;}).join("")
+    return `<div class="book" data-id="${b.id}" tabindex="0"><img loading="lazy" decoding="async" src="${b.cover}" alt="ปก ${esc(b.title)}"><div class="b"><div class="t">${esc(b.title)}</div><div class="code">${esc(b.code)}</div><div class="loc">${locText(b)}</div>${LOANS_ON?`<span class="pill ${a>0?"ok":"no"}">${a>0?`ว่าง ${a}/${b.copies} เล่ม`:"ถูกยืมหมด"}</span>`:`<span class="pill ok">มี ${b.copies} เล่ม</span>`}</div></div>`;}).join("")
     :`<div class="empty" style="grid-column:1/-1">ไม่พบหนังสือในระบบนี้<br><a class="btn soft" style="margin-top:12px" href="${opacUrl($("q").value)}" target="_blank" rel="noopener">ค้นต่อในระบบห้องสมุดวิทยาลัย</a></div>`;
 }
 $("grid").onclick=e=>{const c=e.target.closest(".book");if(c)openBook(c.dataset.id);};
@@ -965,7 +966,8 @@ function openBook(id){
   const mine=LOANS.find(l=>l.b===id&&l.u===ME.id&&(l.status==="borrowed"||l.status==="reserved"));
   const myCount=LOANS.filter(l=>l.u===ME.id&&(l.status==="borrowed"||l.status==="reserved")).length;
   let main;
-  if(ME.role==="staff") main=`<button class="btn" disabled>บรรณารักษ์ดูข้อมูลได้อย่างเดียว</button>`;
+  if(!LOANS_ON) main="";
+  else if(ME.role==="staff") main=`<button class="btn" disabled>บรรณารักษ์ดูข้อมูลได้อย่างเดียว</button>`;
   else if(mine) main=`<button class="btn" disabled>${mine.status==="reserved"?"คุณจองเล่มนี้แล้ว รอรับที่เคาน์เตอร์":"คุณกำลังยืมเล่มนี้อยู่"}</button>`;
   else if(a<=0) main=`<button class="btn" disabled>ถูกยืมหมด</button>`;
   else if(myCount>=MAX_LOANS) main=`<button class="btn" disabled>ยืม/จองครบ ${MAX_LOANS} เล่มแล้ว</button>`;
@@ -978,12 +980,12 @@ function openBook(id){
     ${b.cite?`<div class="small" style="line-height:1.5;margin-top:4px">${esc(b.cite)}</div>`:""}
     <dl>${b.code?`<dt>เลขเรียก</dt><dd class="code" style="font-size:14px">${esc(b.code)}</dd>`:""}<dt>รหัสในระบบ</dt><dd>${b.id}</dd>
     <dt>ผู้แต่ง</dt><dd>${esc(b.author||"-")}</dd><dt>ปีพิมพ์</dt><dd>${esc(b.year||"-")}</dd>
-    <dt>หมวด</dt><dd>${CATS[b.cat]}</dd><dt>ตำแหน่ง</dt><dd style="color:var(--accent);font-weight:600">${locText(b)}</dd><dt>สถานะ</dt><dd><span class="pill ${a>0?"ok":"no"}" style="margin:0">ว่าง ${Math.max(a,0)} จาก ${b.copies} เล่ม</span></dd></dl>
+    <dt>หมวด</dt><dd>${CATS[b.cat]}</dd><dt>ตำแหน่ง</dt><dd style="color:var(--accent);font-weight:600">${locText(b)}</dd>${LOANS_ON?`<dt>สถานะ</dt><dd><span class="pill ${a>0?"ok":"no"}" style="margin:0">ว่าง ${Math.max(a,0)} จาก ${b.copies} เล่ม</span></dd>`:`<dt>จำนวน</dt><dd>${b.copies} เล่ม · ตรวจสอบสถานะและยืมได้ที่ ULibM</dd>`}</dl>
    </div></div>
    ${b.core&&(b.core.i||b.core.b.length)?`<h3 style="font-size:16px;margin:14px 0 6px">สาระสังเขป</h3>${b.core.i?`<p class="core-intro">${esc(b.core.i)}</p>`:""}${b.core.b.length?`<ul class="core-ul">${b.core.b.map(([h,t])=>`<li>${h?`<b>${esc(h)}:</b> `:""}${esc(t)}</li>`).join("")}</ul>`:""}`:""}
    ${b.sum?`<h3 style="font-size:16px;margin:14px 0 6px">สาระสังเขป</h3><p class="core-intro">${esc(b.sum)}</p>`:""}
    <div class="actions">${main}
-    <a class="btn warm" href="${opacUrl(b.title)}" target="_blank" rel="noopener">ยืมผ่านระบบห้องสมุดวิทยาลัย (ULibM) ↗</a>
+    <a class="btn ${LOANS_ON?"warm":""}" href="${opacUrl(b.title)}" target="_blank" rel="noopener">ยืมผ่านระบบห้องสมุดวิทยาลัย (ULibM) ↗</a>
     <button class="btn soft" id="mapBtn">ดูตำแหน่งบนแผนที่ห้องสมุด</button>
     ${pdf?`<a class="btn ghost" href="${pdf}" target="_blank" rel="noopener">ดาวน์โหลดไฟล์ PDF (คลังวิทยาลัย)</a>`:""}</div>`;
   $("mask").classList.add("on"); $("modal").scrollTop=0;
@@ -1054,7 +1056,7 @@ function closeM(){$("mask").classList.remove("on");}
 $("mask").onclick=e=>{if(e.target.id==="mask")closeM();};
 
 /* loans + notifications */
-function notices(){
+function notices(){ if(!LOANS_ON) return [];
   const mine=LOANS.filter(l=>(ME.role==="staff"||l.u===ME.id));
   const out=[];
   mine.forEach(l=>{const b=book(l.b),who=ME.role==="staff"?` (${nameOf(l)?nameOf(l)+" · ":""}รหัส ${l.u} · ปี ${yearOf(l)})`:"";
@@ -1072,8 +1074,8 @@ $("bellBtn").onclick=()=>{const n=notices(), nw=updateNotices(), seen=seenAt();
    (nw.length?`<div class="grp" style="margin-top:0">ของใหม่ในห้องสมุด</div>`+nw.map(x=>`<div class="notice info"${x.bid?` data-bid="${x.bid}" style="cursor:pointer"`:""}>${x.date>seen?'<span class="pill new" style="margin-top:0">ใหม่</span>':""}${esc(x.t)}</div>`).join(""):"")+
    (n.length?`<div class="grp">เกี่ยวกับการยืมของคุณ</div>`+n.map(x=>`<div class="notice ${x.cls}">${esc(x.t)}</div>`).join(""):"")+
    (!nw.length&&!n.length?`<div class="empty">ไม่มีการแจ้งเตือน</div>`:"")+
-   `<button class="btn soft" style="margin-top:12px;width:100%" id="goLoans">ไปที่หน้าการยืม</button>`;
-  $("mask").classList.add("on");$("xBtn").onclick=closeM;$("goLoans").onclick=()=>{closeM();show("loans");};
+   (LOANS_ON?`<button class="btn soft" style="margin-top:12px;width:100%" id="goLoans">ไปที่หน้าการยืม</button>`:"");
+  $("mask").classList.add("on");$("xBtn").onclick=closeM;if($("goLoans"))$("goLoans").onclick=()=>{closeM();show("loans");};
   try{localStorage.setItem("libseen",String(Date.now()));}catch(e){} renderBell();};
 
 function rowHTML(l,btn){const b=book(l.b),dl=daysLeft(l);
@@ -1118,6 +1120,8 @@ $("v-loans").onclick=e=>{const t=e.target;let m="";
 
 /* stats */
 function renderStats(){
+  ["kpis","loanYearCard","topCard"].forEach(i=>$(i).style.display=LOANS_ON?"":"none");
+  if(!LOANS_ON){$("staffTable").style.display="none";renderUse();renderPct();return;}
   const all=LOANS.filter(l=>l.status!=="reserved");
   const mine=all.filter(l=>l.u===ME.id);
   const byYear=[1,2,3,4].map(y=>all.filter(l=>yearOf(l)===y).length);
@@ -1164,17 +1168,18 @@ function renderPct(){const card=$("pctCard"); card.style.display=ME.role==="staf
   const leg=`<div class="pct-leg">${rows.map(r=>`<span><i style="background:${YCOL[r.y-1]}"></i>ชั้นปีที่ ${r.y}</span>`).join("")}</div>`;
   const td=(n,d)=>`${n} <span class="p">(${pct(n,d)}%)</span>`;
   const all=[...rows,T];
-  $("pctBody").innerHTML=stack("log","สัดส่วนการเข้าใช้ระบบของแต่ละชั้นปี (จากการเข้าใช้ทั้งหมด "+T.log+" ครั้ง)")+stack("loans","สัดส่วนการยืมของแต่ละชั้นปี (จากการยืมทั้งหมด "+T.loans+" ครั้ง)")+leg+
+  $("pctBody").innerHTML=stack("log","สัดส่วนการเข้าใช้ระบบของแต่ละชั้นปี (จากการเข้าใช้ทั้งหมด "+T.log+" ครั้ง)")+(LOANS_ON?stack("loans","สัดส่วนการยืมของแต่ละชั้นปี (จากการยืมทั้งหมด "+T.loans+" ครั้ง)"):"")+leg+
    `<div class="pct-h">1) การเข้าใช้ระบบ</div><div class="small">% ครั้ง = เทียบกับการเข้าใช้ทั้งหมด · % คน = เทียบกับจำนวนนักศึกษาในชั้นปีนั้น</div><div class="pct-wrap"><table class="pct-tbl"><tr><th>ชั้นปี</th><th>นศ. ทั้งหมด</th><th>เข้าใช้ (ครั้ง)</th><th>เคยเข้า (คน)</th><th>ครั้ง/คน</th></tr>`+
-   all.map(r=>`<tr><td>${r.y==="รวม"?"รวม":"ปีที่ "+r.y}</td><td>${r.tot}</td><td>${td(r.log,T.log)}</td><td>${td(r.users,r.tot)}</td><td>${r.users?(r.log/r.users).toFixed(1):"0.0"}</td></tr>`).join("")+`</table></div>`+
+   all.map(r=>`<tr><td>${r.y==="รวม"?"รวม":"ปีที่ "+r.y}</td><td>${r.tot}</td><td>${td(r.log,T.log)}</td><td>${td(r.users,r.tot)}</td><td>${r.users?(r.log/r.users).toFixed(1):"0.0"}</td></tr>`).join("")+`</table></div>`+(!LOANS_ON?"":
    `<div class="pct-h">2) การยืม–คืนหนังสือ</div><div class="small">% ยืม/จอง = เทียบกับทั้งหมดทุกชั้นปี · % คน = เทียบกับจำนวนนักศึกษาในชั้นปีนั้น</div><div class="pct-wrap"><table class="pct-tbl"><tr><th>ชั้นปี</th><th>ยืม (ครั้ง)</th><th>เคยยืม (คน)</th><th>จองยืม</th></tr>`+
    all.map(r=>`<tr><td>${r.y==="รวม"?"รวม":"ปีที่ "+r.y}</td><td>${td(r.loans,T.loans)}</td><td>${td(r.borrowers,r.tot)}</td><td>${td(r.res,T.res)}</td></tr>`).join("")+`</table></div>`+
    `<div class="pct-h">3) สถานะการคืน</div><div class="small">% เทียบกับการยืมของชั้นปีนั้น · คืนตรงเวลา เทียบกับที่คืนแล้ว</div><div class="pct-wrap"><table class="pct-tbl"><tr><th>ชั้นปี</th><th>กำลังยืม</th><th>เกินกำหนด</th><th>คืนแล้ว</th><th>คืนตรงเวลา</th></tr>`+
-   all.map(r=>`<tr><td>${r.y==="รวม"?"รวม":"ปีที่ "+r.y}</td><td>${td(r.now,r.loans)}</td><td>${td(r.over,r.loans)}</td><td>${td(r.ret,r.loans)}</td><td>${td(r.onT,r.ret)}</td></tr>`).join("")+`</table></div>`;}
+   all.map(r=>`<tr><td>${r.y==="รวม"?"รวม":"ปีที่ "+r.y}</td><td>${td(r.now,r.loans)}</td><td>${td(r.over,r.loans)}</td><td>${td(r.ret,r.loans)}</td><td>${td(r.onT,r.ret)}</td></tr>`).join("")+`</table></div>`);}
 $("pctRange").onchange=renderPct;
 $("pctCsv").onclick=()=>{const {rows,T}=pctData(), all=[...rows,T], P=(a,b)=>pct(a,b)+"%";
   const head=["ชั้นปี","นศ.ทั้งหมด","เข้าใช้(ครั้ง)","%เข้าใช้ของทั้งหมด","คนที่เคยเข้า","%ของนศ.ชั้นปี","ยืม(ครั้ง)","%ยืมของทั้งหมด","คนที่เคยยืม","%ผู้ยืมของนศ.ชั้นปี","จองยืม","%จองของทั้งหมด","กำลังยืม","เกินกำหนด","%เกินกำหนด","คืนแล้ว","คืนตรงเวลา","%คืนตรงเวลา"];
-  const lines=all.map(r=>[r.y==="รวม"?"รวม":"ปีที่ "+r.y,r.tot,r.log,P(r.log,T.log),r.users,P(r.users,r.tot),r.loans,P(r.loans,T.loans),r.borrowers,P(r.borrowers,r.tot),r.res,P(r.res,T.res),r.now,r.over,P(r.over,r.loans),r.ret,r.onT,P(r.onT,r.ret)].join(","));
+  if(!LOANS_ON){head.splice(6);}
+  const lines=all.map(r=>[r.y==="รวม"?"รวม":"ปีที่ "+r.y,r.tot,r.log,P(r.log,T.log),r.users,P(r.users,r.tot),r.loans,P(r.loans,T.loans),r.borrowers,P(r.borrowers,r.tot),r.res,P(r.res,T.res),r.now,r.over,P(r.over,r.loans),r.ret,r.onT,P(r.onT,r.ret)].slice(0,LOANS_ON?99:6).join(","));
   const csv="\ufeff"+"ช่วงเวลา: "+$("pctRange").selectedOptions[0].text+"\n"+head.join(",")+"\n"+lines.join("\n");
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="library-stats-percent.csv";document.body.appendChild(a);a.click();a.remove();}catch(e){toast("ส่งออกไม่สำเร็จ");}};
 function renderUse(){
