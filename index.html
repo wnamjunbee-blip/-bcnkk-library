@@ -75,6 +75,14 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
 .kpi .n{font-family:Prompt;font-size:28px;font-weight:600;color:var(--brand)}
 .kpi .l{font-size:13.5px;color:var(--muted)}
+.pct-stack{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:6px 0 4px;background:var(--brand2)}
+.pct-stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;min-width:0}
+.pct-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin-bottom:12px}.pct-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pct-h{font-weight:700;font-size:14.5px;margin:14px 0 2px}
+.pct-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.pct-tbl th,.pct-tbl td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:right;white-space:nowrap}.pct-tbl th:first-child,.pct-tbl td:first-child{text-align:left}
+.pct-tbl tr:last-child td{font-weight:700;background:#f4f8f6}.pct-wrap{overflow-x:auto}
+.pct-tbl .p{color:var(--brand);font-weight:600}
+@media(max-width:520px){.pct-tbl{font-size:12.5px}.pct-tbl .p{display:block;font-size:11.5px}}
 .bars .bar{display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
 .bars .track{background:var(--brand2);border-radius:6px;height:22px;overflow:hidden}
 .bars .fill{background:var(--brand);height:100%;border-radius:6px}
@@ -100,7 +108,8 @@ dt{color:var(--muted)}dd{margin:0}
 .notice.over{border-color:var(--warn);background:#fbece6}
 .notice.info{border-color:var(--brand);background:var(--brand2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:520px){.two{grid-template-columns:1fr}.bars .bar{grid-template-columns:70px 1fr 34px}}
+@media(max-width:520px){.two{grid-template-columns:1fr}.bars .bar{grid-template-columns:70px 1fr 34px}.bars .bar.wide{grid-template-columns:70px 1fr 74px}}
+.bars .bar.wide{grid-template-columns:90px 1fr 84px}
 .mapwrap{display:grid;grid-template-columns:1fr 310px;gap:14px;align-items:start}
 @media(max-width:860px){.mapwrap{grid-template-columns:1fr}}
 #floor{width:100%;height:auto;display:block}
@@ -404,6 +413,15 @@ details.phbox .ph-grid{padding:0 8px 8px;margin-top:0}
         <div class="bars" id="useBars"></div>
         <table id="useTable"></table>
         <div style="margin-top:10px"><button class="btn soft" id="useCsv" type="button">ส่งออกสถิติ (CSV)</button></div>
+      </div>
+      <div class="card" id="pctCard" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3 style="font-size:17px;margin:0">สถิติละเอียดเป็นร้อยละ (%) แยกตามชั้นปี</h3>
+          <select id="pctRange" style="flex:0 0 auto"><option value="0">ทั้งหมด</option><option value="7">7 วันล่าสุด</option><option value="30">30 วันล่าสุด</option><option value="m">เดือนนี้</option><option value="t">ภาคการศึกษานี้ (นับจาก 1 มิ.ย. / 1 พ.ย.)</option></select>
+        </div>
+        <div class="small" id="pctNote" style="margin:4px 0 10px"></div>
+        <div id="pctBody"></div>
+        <div style="margin-top:10px"><button class="btn soft" id="pctCsv" type="button">ส่งออกตารางร้อยละ (CSV / Excel)</button></div>
       </div>
       <div class="kpis" id="kpis"></div>
       <div class="card"><h3 style="font-size:17px">จำนวนครั้งการยืม แยกตามชั้นปี</h3><div class="small" id="statsNote"></div><div class="bars" id="yearBars"></div></div>
@@ -1109,7 +1127,9 @@ function renderStats(){
   $("kpis").innerHTML=k.map(x=>`<div class="kpi"><div class="n">${x[0]}</div><div class="l">${x[1]}</div></div>`).join("");
   const mx=Math.max(...byYear,1);
   $("statsNote").textContent=ME.role==="student"?`แถบสีส้มคือชั้นปีของคุณ`:"";
-  $("yearBars").innerHTML=byYear.map((n,i)=>`<div class="bar"><span>ชั้นปีที่ ${i+1}</span><div class="track"><div class="fill ${ME.year===i+1?"mine":""}" style="width:${n/mx*100}%"></div></div><b>${n}</b></div>`).join("");
+  const sumY=byYear.reduce((a,b)=>a+b,0);
+  $("yearBars").innerHTML=byYear.map((n,i)=>`<div class="bar wide"><span>ชั้นปีที่ ${i+1}</span><div class="track"><div class="fill ${ME.year===i+1?"mine":""}" style="width:${n/mx*100}%"></div></div><b>${n} <small style="font-weight:500;color:var(--muted,#5b6f6a)">(${pct(n,sumY)}%)</small></b></div>`).join("");
+  renderPct();
   const cnt={};all.forEach(l=>cnt[l.b]=(cnt[l.b]||0)+1);
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5),tm=top.length?top[0][1]:1;
   $("topBars").innerHTML=top.map(([id,n])=>`<div class="bar" style="grid-template-columns:1fr"><span>${esc(book(id).title)}</span><div style="display:flex;gap:10px;align-items:center"><div class="track" style="flex:1"><div class="fill" style="width:${n/tm*100}%"></div></div><b>${n}</b></div></div>`).join("");
@@ -1120,6 +1140,43 @@ function renderStats(){
      [...all].sort((a,b)=>b.out-a.out).map(l=>`<tr><td>${fmtT(l.out)}</td><td>${esc(nameOf(l))||"-"}</td><td>${l.u}</td><td>${yearOf(l)}</td><td>${esc(book(l.b).title)}</td><td>${fmt(l.due)}</td><td>${fmtT(l.ret)}</td><td>${l.status==="returned"?"คืนแล้ว":daysLeft(l)<0?"เกินกำหนด":"กำลังยืม"}</td></tr>`).join("");}
 }
 
+/* ===== สถิติร้อยละแยกชั้นปี ===== */
+const pct=(a,b)=>b?(Math.round(a/b*1000)/10).toFixed(1):"0.0";
+const YCOL=["#0f5c4d","#2f7fb5","#c27a1a","#a2416b"];
+function pctSince(v){const now=new Date();
+  if(v==="7"||v==="30") return now.getTime()-(+v)*DAY;
+  if(v==="m") return new Date(now.getFullYear(),now.getMonth(),1).getTime();
+  if(v==="t"){const y=now.getFullYear(),m=now.getMonth(); // ภาค 1: มิ.ย.–ต.ค. · ภาค 2: พ.ย.–มี.ค. · ฤดูร้อน: เม.ย.–พ.ค.
+    return (m>=5&&m<=9?new Date(y,5,1):m>=10?new Date(y,10,1):m<=2?new Date(y-1,10,1):new Date(y,3,1)).getTime();}
+  return 0;}
+function pctData(){const since=pctSince($("pctRange").value), tnum=v=>typeof v==="number"?v:new Date(v).getTime();
+  const log=readLog().filter(x=>tnum(x.t)>=since), L=LOANS.filter(l=>tnum(l.out)>=since);
+  const rows=[1,2,3,4].map(y=>{const lg=log.filter(x=>x.y===y), ln=L.filter(l=>yearOf(l)===y), bw=ln.filter(l=>l.status!=="reserved");
+    const ret=bw.filter(l=>l.status==="returned"), onT=ret.filter(l=>l.ret&&tnum(l.ret)<=tnum(l.due)+DAY-1);
+    return {y,tot:STU_COUNT[y]||0,log:lg.length,users:new Set(lg.map(x=>x.p)).size,loans:bw.length,borrowers:new Set(bw.map(l=>l.u)).size,
+      res:ln.filter(l=>l.status==="reserved"||l.rid).length,now:bw.filter(l=>l.status==="borrowed").length,over:bw.filter(l=>l.status==="borrowed"&&daysLeft(l)<0).length,ret:ret.length,onT:onT.length};});
+  const T={y:"รวม"}; ["tot","log","users","loans","borrowers","res","now","over","ret","onT"].forEach(k=>T[k]=rows.reduce((a,r)=>a+r[k],0));
+  return {rows,T};}
+function renderPct(){const card=$("pctCard"); card.style.display=ME.role==="staff"?"":"none"; if(ME.role!=="staff") return;
+  const {rows,T}=pctData(), rng=$("pctRange").selectedOptions[0].text;
+  $("pctNote").innerHTML=`ช่วงเวลา: <b>${esc(rng)}</b> · ข้อมูลจากที่บันทึกใน<b>เครื่องนี้</b> · ทศนิยม 1 ตำแหน่ง`;
+  const stack=(k,label)=>`<div class="pct-h">${label}</div>`+(T[k]?`<div class="pct-stack">${rows.map(r=>r[k]?`<div style="width:${r[k]/T[k]*100}%;background:${YCOL[r.y-1]}" title="ปี ${r.y}: ${r[k]}">${r[k]/T[k]>=.09?pct(r[k],T[k])+"%":""}</div>`:"").join("")}</div>`:`<div class="small">ยังไม่มีข้อมูลในช่วงนี้</div>`);
+  const leg=`<div class="pct-leg">${rows.map(r=>`<span><i style="background:${YCOL[r.y-1]}"></i>ชั้นปีที่ ${r.y}</span>`).join("")}</div>`;
+  const td=(n,d)=>`${n} <span class="p">(${pct(n,d)}%)</span>`;
+  const all=[...rows,T];
+  $("pctBody").innerHTML=stack("log","สัดส่วนการเข้าใช้ระบบของแต่ละชั้นปี (จากการเข้าใช้ทั้งหมด "+T.log+" ครั้ง)")+stack("loans","สัดส่วนการยืมของแต่ละชั้นปี (จากการยืมทั้งหมด "+T.loans+" ครั้ง)")+leg+
+   `<div class="pct-h">1) การเข้าใช้ระบบ</div><div class="small">% ครั้ง = เทียบกับการเข้าใช้ทั้งหมด · % คน = เทียบกับจำนวนนักศึกษาในชั้นปีนั้น</div><div class="pct-wrap"><table class="pct-tbl"><tr><th>ชั้นปี</th><th>นศ. ทั้งหมด</th><th>เข้าใช้ (ครั้ง)</th><th>เคยเข้า (คน)</th><th>ครั้ง/คน</th></tr>`+
+   all.map(r=>`<tr><td>${r.y==="รวม"?"รวม":"ปีที่ "+r.y}</td><td>${r.tot}</td><td>${td(r.log,T.log)}</td><td>${td(r.users,r.tot)}</td><td>${r.users?(r.log/r.users).toFixed(1):"0.0"}</td></tr>`).join("")+`</table></div>`+
+   `<div class="pct-h">2) การยืม–คืนหนังสือ</div><div class="small">% ยืม/จอง = เทียบกับทั้งหมดทุกชั้นปี · % คน = เทียบกับจำนวนนักศึกษาในชั้นปีนั้น</div><div class="pct-wrap"><table class="pct-tbl"><tr><th>ชั้นปี</th><th>ยืม (ครั้ง)</th><th>เคยยืม (คน)</th><th>จองยืม</th></tr>`+
+   all.map(r=>`<tr><td>${r.y==="รวม"?"รวม":"ปีที่ "+r.y}</td><td>${td(r.loans,T.loans)}</td><td>${td(r.borrowers,r.tot)}</td><td>${td(r.res,T.res)}</td></tr>`).join("")+`</table></div>`+
+   `<div class="pct-h">3) สถานะการคืน</div><div class="small">% เทียบกับการยืมของชั้นปีนั้น · คืนตรงเวลา เทียบกับที่คืนแล้ว</div><div class="pct-wrap"><table class="pct-tbl"><tr><th>ชั้นปี</th><th>กำลังยืม</th><th>เกินกำหนด</th><th>คืนแล้ว</th><th>คืนตรงเวลา</th></tr>`+
+   all.map(r=>`<tr><td>${r.y==="รวม"?"รวม":"ปีที่ "+r.y}</td><td>${td(r.now,r.loans)}</td><td>${td(r.over,r.loans)}</td><td>${td(r.ret,r.loans)}</td><td>${td(r.onT,r.ret)}</td></tr>`).join("")+`</table></div>`;}
+$("pctRange").onchange=renderPct;
+$("pctCsv").onclick=()=>{const {rows,T}=pctData(), all=[...rows,T], P=(a,b)=>pct(a,b)+"%";
+  const head=["ชั้นปี","นศ.ทั้งหมด","เข้าใช้(ครั้ง)","%เข้าใช้ของทั้งหมด","คนที่เคยเข้า","%ของนศ.ชั้นปี","ยืม(ครั้ง)","%ยืมของทั้งหมด","คนที่เคยยืม","%ผู้ยืมของนศ.ชั้นปี","จองยืม","%จองของทั้งหมด","กำลังยืม","เกินกำหนด","%เกินกำหนด","คืนแล้ว","คืนตรงเวลา","%คืนตรงเวลา"];
+  const lines=all.map(r=>[r.y==="รวม"?"รวม":"ปีที่ "+r.y,r.tot,r.log,P(r.log,T.log),r.users,P(r.users,r.tot),r.loans,P(r.loans,T.loans),r.borrowers,P(r.borrowers,r.tot),r.res,P(r.res,T.res),r.now,r.over,P(r.over,r.loans),r.ret,r.onT,P(r.onT,r.ret)].join(","));
+  const csv="\ufeff"+"ช่วงเวลา: "+$("pctRange").selectedOptions[0].text+"\n"+head.join(",")+"\n"+lines.join("\n");
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="library-stats-percent.csv";document.body.appendChild(a);a.click();a.remove();}catch(e){toast("ส่งออกไม่สำเร็จ");}};
 function renderUse(){
   const card=$("useCard"); card.style.display=ME.role==="staff"?"":"none"; if(ME.role!=="staff") return;
   const log=readLog(), rows=[1,2,3,4].map(y=>{const r=log.filter(x=>x.y===y); return {y,n:r.length,u:new Set(r.map(x=>x.p)).size,tot:STU_COUNT[y]||0};});
