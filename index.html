@@ -874,8 +874,10 @@ const hlText=(t,hl)=>{if(!hl)return esc(t);const i=t.toLowerCase().indexOf(hl);r
 function signHits(n,hl){const g=signOf(n);if(!g||!hl)return[];const out=[];
   g.r.forEach(r=>{if(r.r.toLowerCase().includes(hl))out.push({t:r.r,cn:r.r});r.i.forEach(t=>{if(t.toLowerCase().includes(hl))out.push({t,cn:r.r});});});
   if(!out.length&&g.t.toLowerCase().includes(hl))out.push({t:"หมวด "+g.t,cn:g.r.map(r=>r.r).join(" · ")||"-"});return out;}
-function pickLoc(id,hl){searchRes=null;searchHL=hl||"";mapTarget=null;mapSel=id;if(L3())L3().select(id);renderPanel();if(innerWidth<=860)$("view3d").scrollIntoView({behavior:"smooth",block:"center"});}
-function locate(id){searchRes=null;searchHL="";mapTarget=id;mapSel=null;show("map");if(L3())L3().select(shelfOf(book(id)).id);renderPanel();}
+function pickLoc(id,hl){searchRes=null;searchHL=hl||"";mapTarget=null;mapSel=id;
+  const fh=hl&&/^s\d+$/.test(id)?signHits(+id.slice(1),hl):[];
+  if(L3())L3().select(id,fh.length?{q:searchQ||hl,items:fh}:null);renderPanel();if(innerWidth<=860)$("view3d").scrollIntoView({behavior:"smooth",block:"center"});}
+function locate(id){searchRes=null;searchHL="";mapTarget=id;mapSel=null;show("map");const b=book(id);if(L3())L3().select(shelfOf(b).id,{q:searchQ||b.title,items:[{t:b.title,cn:b.code}]});searchQ="";renderPanel();}
 window.onLib3DReady=()=>{window.Lib3D.onSelect=id=>{searchRes=null;searchHL="";mapTarget=null;mapSel=id;renderPanel();};renderPanel();};
 if(window.Lib3D)window.onLib3DReady();
 $("shelfPanel").onclick=e=>{const t=e.target.closest("[data-open],[data-sel],[data-walk],[data-photo],#clearMap");if(!t||e.target.closest("[data-bid],[data-gocore]"))return;
@@ -902,7 +904,7 @@ function renderFound(rawIn){const box=$("mapFound"), raw=rawIn.trim().toLowerCas
   box.hidden=false; box._res=res; box._raw=raw; return res;}
 function goFound(x,raw){searchQ=$("mq").value.trim();
   if(x.book){locate(x.book);}else pickLoc(x.id,raw);
-  if(innerWidth<=860)setTimeout(()=>scrollToEl($("shelfPanel")),80);}
+  if(innerWidth<=860)setTimeout(()=>scrollToEl($("view3d")),80);}
 function scrollToEl(el){const off=$("nav")?$("nav").getBoundingClientRect().bottom:0;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off-10,behavior:"smooth"});}
 let mfT=0;
 $("mq").addEventListener("input",()=>{clearTimeout(mfT);mfT=setTimeout(()=>renderFound($("mq").value),250);});
@@ -1705,7 +1707,7 @@ const selMat=new T.MeshBasicMaterial({color:hot,transparent:true,opacity:.3,dept
 const selLine=new T.LineBasicMaterial({color:hot,toneMapped:false});
 const pathMat=new T.MeshBasicMaterial({color:hot,toneMapped:false});
 let sprK=1, dots=[], pathPts=null, pathLen=0, pins=[], current=null;
-function clearSel(){ while(selGroup.children.length){const c=selGroup.children.pop(); if(c.geometry) c.geometry.dispose();} dots=[];pins=[];pathPts=null; }
+function clearSel(){ while(selGroup.children.length){const c=selGroup.children.pop(); if(c.geometry&&!c.isSprite) c.geometry.dispose(); if(c.userData.found){c.material.map.dispose();c.material.dispose();}} dots=[];pins=[];pathPts=null; }
 function addBox(b,h){
   const w=S(b[2])+.18,d=S(b[3])+.18,g=new T.BoxGeometry(w,h+.12,d),m=new T.Mesh(g,selMat); m.position.set(X(b[0]),(h+.12)/2,Z(b[1])); selGroup.add(m);
   const e=new T.LineSegments(new T.EdgesGeometry(g),selLine); e.position.copy(m.position); selGroup.add(e);
@@ -1725,17 +1727,47 @@ function along(t){let d=t*pathLen; for(let i=0;i<pathPts.length-1;i++){const a=p
 let tween=null;
 function flyTo(target,dist,dir){ const d=(dir||camera.position.clone().sub(controls.target)).normalize();
   tween={t0:performance.now(),ft:controls.target.clone(),fp:camera.position.clone(),tt:target.clone(),tp:target.clone().add(d.multiplyScalar(dist))}; }
-function select(id,fromUser){
+/* ป้ายลอย “พบที่นี่” เหนือชั้นหนังสือ เมื่อมาจากการค้นหา */
+let foundFor=null;
+function wrapLines(c,t,max,n){const out=[];let line='';for(const ch of Array.from(t)){if(c.measureText(line+ch).width>max){out.push(line);line=ch;if(out.length===n)break;}else line+=ch;}
+  if(out.length<n&&line)out.push(line); if(out.length===n&&out.join('').length<t.length){let l=out[n-1];while(l&&c.measureText(l+'…').width>max)l=l.slice(0,-1);out[n-1]=l+'…';} return out;}
+function foundCallout(loc,f){
+  const F='"IBM Plex Sans Thai","Noto Sans Thai",sans-serif', W=600, items=(f.items||[]).slice(0,2), K=2;
+  const meas=document.createElement('canvas').getContext('2d'); meas.font='600 30px '+F;
+  const rows=[]; items.forEach(it=>{wrapLines(meas,it.t,W-80,1).forEach((l,i)=>rows.push({l,first:i===0}));if(it.cn&&it.cn!==it.t)rows.push({cn:'เลขเรียก '+it.cn});});
+  if((f.items||[]).length>2)rows.push({more:'และอีก '+((f.items.length)-2)+' หัวข้อ (ดูด้านล่าง)'});
+  const H=118+rows.reduce((a,r)=>a+(r.cn||r.more?34:40),0)+26+30;
+  const tex=canvasTex(W*K,H*K,(c)=>{c.scale(K,K);
+    const r=22,bh=H-30; c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=14;c.shadowOffsetY=4;
+    c.fillStyle='#ffffff';c.beginPath();c.moveTo(r,4);c.arcTo(W-4,4,W-4,bh,r);c.arcTo(W-4,bh,4,bh,r);c.lineTo(W/2+22,bh);c.lineTo(W/2,H-4);c.lineTo(W/2-22,bh);c.arcTo(4,bh,4,4,r);c.arcTo(4,4,W-4,4,r);c.closePath();c.fill();
+    c.shadowColor='transparent';c.lineWidth=6;c.strokeStyle='#f2601c';c.stroke();
+    c.fillStyle='#f2601c';c.beginPath();c.moveTo(r+4,7);c.arcTo(W-7,7,W-7,66,r-3);c.lineTo(W-7,66);c.lineTo(7,66);c.arcTo(7,7,W-7,7,r-3);c.closePath();c.fill();
+    c.fillStyle='#fff';c.textBaseline='middle';c.font='700 32px '+F;
+    const head='พบที่นี่ · '+(loc.kind==='shelf'?'ชั้นหนังสือที่ '+loc.n:loc.name); let hs=32;while(c.measureText(head).width>W-50&&hs>18){hs--;c.font='700 '+hs+'px '+F;} c.fillText(head,26,38);
+    let y=96; c.fillStyle='#5b6f6a';c.font='500 24px '+F; const q='คำค้น “'+f.q+'”'; c.fillText(wrapLines(c,q,W-52,1)[0],26,y); y+=44;
+    rows.forEach(rw=>{ if(rw.cn){c.fillStyle='#0f5c4d';c.font='500 24px '+F;c.fillText(rw.cn,58,y-4);y+=34;return;}
+      if(rw.more){c.fillStyle='#5b6f6a';c.font='500 24px '+F;c.fillText(rw.more,26,y-4);y+=34;return;}
+      if(rw.first){c.fillStyle='#f2601c';c.beginPath();c.arc(36,y,7,0,7);c.fill();}
+      c.fillStyle='#1d2b2b';c.font='600 30px '+F;c.fillText(rw.l,58,y);y+=40;});});
+  const sp=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:false,depthWrite:false,toneMapped:false,sizeAttenuation:false}));
+  sp.center.set(.5,0); sp.renderOrder=10; sp.userData.found=true; sp.userData.ar=W/H;
+  const b=loc.box; sp.position.set(X(b[0]),(loc.h||1.8)+1.65,Z(b[1])); sizeCallout(sp); selGroup.add(sp); return sp;}
+function sizeCallout(sp){const vw=view.clientWidth||400, vh=view.clientHeight||400, px=Math.min(300,vw*.66), P=1/Math.tan(camera.fov*Math.PI/360);
+  const sx=px*2/(P*vh), sy=sx/sp.userData.ar; sp.scale.set(sx,sy,1);
+  // ถ้าป้ายล้นขอบบนของภาพ (ชนแถบปุ่ม) เลื่อนป้ายลงมาให้อ่านได้ครบ
+  const a=sp.position.clone().project(camera), hN=sy*P, top=1-2*64/vh; sp.center.y=a.y+hN>top?Math.min(.9,(a.y+hN-top)/hN):0;}
+function select(id,fromUser,found){
   clearSel(); current=id; const loc=LOCS.find(l=>l.id===id);
+  if(found&&loc) foundFor={id,f:found}; else if(!foundFor||foundFor.id!==id) foundFor=null;
   if(fromUser&&window.Lib3D&&window.Lib3D.onSelect) window.Lib3D.onSelect(loc?id:null);
   Object.keys(badges).forEach(k=>badges[k].scale.setScalar((k===id?.95:.6)*sprK));
   if(!loc){$('m3card').hidden=true;return;}
   let focus;
   if(loc.multi){tableBoxes.forEach(b=>addBox(b,.8)); focus=new T.Vector3(0,0,0);}
-  else{addBox(loc.box,loc.h); focus=new T.Vector3(X(loc.box[0]),0,Z(loc.box[1])); if(loc.approach){addPath(loc); } focus.lerp(CENTER,.82); }
+  else{addBox(loc.box,loc.h); focus=new T.Vector3(X(loc.box[0]),0,Z(loc.box[1])); if(loc.approach){addPath(loc); } const hasF=foundFor&&foundFor.id===id; focus.lerp(CENTER,hasF?.3:.82); if(hasF){focus.y=2.6; foundCallout(loc,foundFor.f);} }
   $('m3card-t').textContent=loc.name; $('m3card-d').textContent=(loc.cat?'หมวด: '+loc.cat+' · ':'')+(loc.sign&&loc.sign.r.length&&loc.kind==='shelf'&&!loc.wall?'เลขเรียก '+loc.sign.r.map(x=>x.r).join(' และ ')+' · ':'')+loc.detail;
   $('m3card-r').textContent=loc.approach?'เดินตามเส้นสีส้มจากประตูทางเข้า':''; $('m3card-r').hidden=!loc.approach; $('m3card-go').hidden=!loc.approach; photoBtn.hidden=photoGroupOf(id)<0; $('m3card').hidden=false;
-  if(mode==='3d') flyTo(focus,loc.multi?homeDist():homeDist()*.96);
+  if(mode==='3d') flyTo(focus,loc.multi?homeDist():homeDist()*(foundFor&&foundFor.id===id?1.05:.96));
 }
 $('m3card-x').onclick=()=>select(null,true);
 
@@ -1873,10 +1905,11 @@ let prevT=0;
   if(pathPts) dots.forEach(d=>{d.position.copy(along(still?d.userData.o:(t*.22+d.userData.o)%1)); d.position.y=.12;});
   selMat.opacity=still?.3:.24+Math.sin(t*3)*.08;
   if(walk.on) stepWalk(dt); else controls.update();
+  selGroup.children.forEach(o=>{if(o.userData.found)sizeCallout(o);});
   cutaway(); INTRO.tick(now||0);
   if(view.clientWidth) renderer.render(scene,camera); requestAnimationFrame(loop);
 })(0);
-window.Lib3D={locs:LOCS,onSelect:null,select:id=>select(id,false),
+window.Lib3D={locs:LOCS,onSelect:null,select:(id,found)=>select(id,false,found),
   photos:PHOTO_GROUPS.map(g=>({title:g.title,desc:g.desc,thumb:PHOTO_SRC[g.photos[0]],count:g.photos.length,loc:g.loc,sign:!!g.sign})), signs:SHELF_SIGNS,
   photoGroupOf, openPhoto:i=>pv.open(i),
   hotspots:()=>photoSprites.map(s=>{const v=s.position.clone().project(camera); return [(v.x+1)/2*canvas.clientWidth,(1-v.y)/2*canvas.clientHeight];}),
