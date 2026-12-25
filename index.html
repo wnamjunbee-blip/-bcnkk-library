@@ -1242,14 +1242,16 @@ LOCS.push(
 LOCS.push(
  {id:'nursing',kind:'place',color:'#c0567a',name:'มุมหนังสือตำราหลักทางการพยาบาล',keys:'ตำราหลัก หมวดหมู่ พยาบาล nursing',
   detail:'ชั้นหนังสือกลุ่มหมวดหมู่การพยาบาล ติดผนังด้านขวามือเมื่อเดินเข้าประตู',box:[592,1760,604,70],h:1.8,aisle:592,approach:[592,1700]},
+ {id:'sofa',kind:'place',color:'#2b8fb0',name:'มุมโซฟานั่งพัก',keys:'โซฟา นั่งพัก พักผ่อน sofa',
+  detail:'โซฟาไม้เบาะสีฟ้าและโต๊ะกลาง ริมหน้าต่าง ถัดจากจุดสืบค้นคอมพิวเตอร์มาทางหน้าห้อง',box:[1207,1600,76,262],h:.95,aisle:1000,approach:[1010,1600]},
  {id:'research',kind:'place',color:'#7a62b8',name:'หนังสืองานวิจัย สำหรับ ป.โท',keys:'วิจัย ปริญญาโท วิทยานิพนธ์ research',
-  detail:'หนังสืองานวิจัยต่าง ๆ สำหรับ ป.โท อยู่ถัดจากเคาน์เตอร์บรรณารักษ์เข้าไปด้านใน ติดผนังฝั่งประตู',box:[205,1157,320,80],h:1.8,aisle:410,approach:[385,1215]},
+  detail:'หนังสืองานวิจัยต่าง ๆ สำหรับ ป.โท อยู่ถัดจากเคาน์เตอร์บรรณารักษ์เข้าไปด้านใน ติดผนังฝั่งประตู',box:[185,1256,280,48],h:1.8,aisle:445,approach:[345,1294]},
  {id:'counter',kind:'place',color:'#1f8a7d',name:'เคาน์เตอร์บรรณารักษ์ (ยืม–คืน)',keys:'ยืม คืน บรรณารักษ์ ลงชื่อ เคาน์เตอร์ counter',
   detail:'ลงชื่อเพื่อขอยืมหรือคืนหนังสือที่นี่ อยู่ซ้ายมือทันทีเมื่อเข้าประตู',box:[208,1434,320,74],h:1.05,aisle:300,approach:[300,1500]},
  {id:'pc',kind:'place',color:'#3d6fb3',name:'คอมพิวเตอร์สืบค้นข้อมูลงานวิจัย',keys:'คอมพิวเตอร์ คอม สืบค้น ฐานข้อมูล computer',
-  detail:'คอมพิวเตอร์แหล่งสืบค้นข้อมูลงานวิจัย ติดผนังฝั่งตรงข้ามประตู',box:[1158,1246,140,340],h:.78,aisle:800,approach:[1070,1268]},
- {id:'tables',kind:'place',color:'#c98a2b',name:'โต๊ะอ่านหนังสือ / สืบค้นข้อมูล (6 จุด)',keys:'โต๊ะ นั่ง อ่านหนังสือ เก้าอี้ table',
-  detail:'โต๊ะนั่งอ่านและสืบค้นข้อมูล 6 จุด: กลางห้อง 3 โต๊ะ ใกล้เคาน์เตอร์ 1 โต๊ะ และฝั่งคอมพิวเตอร์ 2 โต๊ะ',multi:true},
+  detail:'คอมพิวเตอร์แหล่งสืบค้นข้อมูลงานวิจัย ติดผนังฝั่งตรงข้ามประตู',box:[1158,1246,140,340],h:.78,aisle:985,approach:[995,1268]},
+ {id:'tables',kind:'place',color:'#c98a2b',name:'โต๊ะอ่านหนังสือ (9 โต๊ะ)',keys:'โต๊ะ นั่ง อ่านหนังสือ เก้าอี้ table',
+  detail:'โต๊ะนั่งอ่านหนังสือ 9 โต๊ะ: กลางห้องคลังหนังสือ 5 โต๊ะ ฝั่งคอมพิวเตอร์ 2 โต๊ะต่อกัน และฝั่งมุมตำรา ป.โท 2 โต๊ะ',multi:true},
  {id:'door',kind:'place',color:'#e8742c',name:'ประตูทางเข้า–ออก',keys:'ประตู ทางเข้า ทางออก entrance exit',
   detail:'ประตูทางเข้า–ออกห้องสมุด เส้นทางบนแผนผังเริ่มนับจากจุดนี้',box:[82,1613,74,187],h:.1}
 );
@@ -1263,14 +1265,14 @@ SECTIONS.forEach(s=>LOCS.push({id:'n'+s.sec,kind:'section',sec:s.sec,color:'#c05
   keys:s.signs.join(' ')+' ตำราหลัก ช่อง'+s.sec+' ช่องที่ '+s.sec,
   detail:'ป้ายหมวด: '+s.signs.join(' · ')+' — ชั้นไม้เตี้ยใต้บอร์ดประชาสัมพันธ์ ช่องที่ '+s.sec+' นับจากฝั่งประตูทางเข้า',
   box:[s.cx,1760,151,70],h:.9,aisle:s.cx,approach:[s.cx,1700]}));
-const TABLES=[ // [cx,cy,rx,ry, chairs[]]
- [597,157,50,92,[[498,97],[503,197],[675,92],[686,203]]],
- [600,417,52,107,[[510,353],[515,467],[687,348],[686,470]]],
- [603,699,52,98,[[510,636],[509,733],[683,623],[695,746]]],
- [156,1006,55,93,[[70,941],[62,1010],[66,1070],[250,948],[254,1007],[252,1062]]],
- [945,1032,108,60,[[856,940],[970,940],[854,1120],[950,1130],[1040,1117]]],
- [1104,1633,93,115,[[1045,1487],[1185,1498],[972,1604]]]
+const TABLES=[ // [cx,cy,กว้าง,ยาว, จำนวนเก้าอี้ต่อข้าง] ตามภาพจริง: ห้องคลัง 5 โต๊ะ · หน้าตู้ไม้ 2 โต๊ะต่อกัน · ฝั่ง ป.โท 2 โต๊ะ
+ [600,188,84,140,2],[600,332,84,140,2],[600,476,84,140,2],[600,620,84,140,2],[600,808,84,140,2],
+ [840,1115,80,140,0],[840,1255,80,140,0],
+ [215,1059,74,100,2],[215,1167,74,100,2]
 ];
+const PART_Z=968, PDOOR=[520,680];   // ผนังกระจกกั้นห้องคลังหนังสือ และช่วงประตูกระจก
+/* จุดเดินจากประตูทางเข้าไปยังแต่ละจุด: ชั้นหนังสืออยู่ในห้องกระจก ต้องผ่านประตูกระจกก่อน */
+const routeTo=l=>l.approach[1]<PART_Z?[[600,DOOR[1]],[600,942],[l.aisle,942],[l.aisle,l.approach[1]],l.approach]:[[l.aisle,DOOR[1]],[l.aisle,l.approach[1]],l.approach];
 
 /* ---------- renderer / scene ---------- */
 const renderer=new T.WebGLRenderer({canvas,antialias:true});
@@ -1297,6 +1299,8 @@ const sc=sun.shadow.camera; sc.left=-15;sc.right=15;sc.top=15;sc.bottom=-15;sc.n
 /* ---------- helpers ---------- */
 const mats={};
 function std(c,rough,metal){const k=c+'|'+rough+'|'+metal; return mats[k]||(mats[k]=new T.MeshStandardMaterial({color:c,roughness:rough==null?.7:rough,metalness:metal||0}));}
+/* สีตามที่เห็นในภาพถ่าย: แปลงเป็นค่าเชิงเส้นก่อน สีจึงไม่ซีดเมื่อเรนเดอร์ */
+function stdc(c,rough,metal){const k='L'+c+'|'+rough+'|'+metal; if(!mats[k]){mats[k]=new T.MeshStandardMaterial({color:c,roughness:rough==null?.7:rough,metalness:metal||0}); mats[k].color.convertSRGBToLinear();} return mats[k];}
 const picks=[];
 function put(m,parent){m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;}
 function bx(w,h,d,material,x,yb,z,o){const m=new T.Mesh(new T.BoxGeometry(w,h,d),material);m.position.set(x,yb+h/2,z);if(o&&o.ry)m.rotation.y=o.ry;if(o&&o.rx)m.rotation.x=o.rx;return put(m,o&&o.parent);}
@@ -1314,7 +1318,7 @@ function woodMat(base,grain,rough){const t=canvasTex(256,256,(c,w,h)=>{c.fillSty
 const M={
   wood:woodMat('#a87645','80,45,15',.55), woodDark:woodMat('#5a3c2b','25,12,5',.5), tableTop:woodMat('#c39b68','110,70,30',.38), top:std(0xe6e2da,.35), white:std(0xe3dfd6,.6),
   metal:std(0xb9bec2,.35,.85), dark:std(0x2b3338,.5,.2), fabric:std(0x12695f,.9), fabricBlue:std(0x2f5688,.9), fabricGrey:std(0x3c444b,.9),
-  wall:std(0xe9e4d9,.9), cap:std(0x1e2a2c,.7), base:std(0xd8d2c6,.8), paper:std(0xfbfaf6,.8), frame:std(0x8e979c,.4,.7),
+  wall:std(0xefece4,.9), cap:std(0x1e2a2c,.7), base:std(0xd8d2c6,.8), paper:std(0xfbfaf6,.8), frame:std(0x8e979c,.4,.7),
   glass:new T.MeshStandardMaterial({color:0xbfe3e0,roughness:.08,metalness:.1,transparent:true,opacity:.28}),
   screen:new T.MeshStandardMaterial({color:0x10202a,emissive:0x7fbfe8,emissiveIntensity:.85,roughness:.3})
 };
@@ -1407,12 +1411,12 @@ pill('ทางเข้า–ออก','#e8742c',X(82)+.3,2.75,Z(1613));
 
 BUILD_STAGE=2;
 /* ---------- ชั้นหนังสือแบบมีหนังสือจริงทีละเล่ม (InstancedMesh) ---------- */
-const BOOKC=['#8c2f39','#1f3c66','#2f6b5a','#c9a24a','#5b4a8a','#b85c38','#efe9dc','#3a3f47','#6f8fae','#7a4b32','#a7b4a0','#c7453f','#dfd3b8','#2b5d7d'].map(c=>new T.Color(c));
+const BOOKC=['#26306b','#1f4f9a','#4a2f7d','#6d4a9e','#2f7fc0','#7db7d8','#1f7f86','#efece4','#e4e0d6','#8b8f94','#24262e','#a3305a','#d65a8a','#d9b23a','#8a2a34','#5d9a6a','#c9d3da','#d97a3a'].map(c=>new T.Color(c));
 const bookM=[], bookCol=[]; const _m=new T.Matrix4(), _q=new T.Quaternion(), _e=new T.Euler(), _s=new T.Vector3(), _p=new T.Vector3();
 const tagM=[];
 function addTag(x,y,z,sx){_q.identity(); _m.compose(_p.set(x,y,z),_q,_s.set(sx,.034,.004)); tagM.push(_m.clone());}
 function addBook(x,y,z,sx,sy,sz,lean,col){_e.set(0,0,lean||0); _q.setFromEuler(_e); _m.compose(_p.set(x,y,z),_q,_s.set(sx,sy,sz)); bookM.push(_m.clone()); bookCol.push(col||BOOKC[Math.floor(rnd()*BOOKC.length)]);}
-const STEEL=std(0xb2bfae,.45,.35), STEELB=std(0x8b988a,.5,.35);
+const STEEL=stdc(0xa3b59e,.5,.25), STEELB=stdc(0x7b8d7a,.55,.25), DKSTEEL=stdc(0x4c544c,.5,.3);
 function bookcase(cx,cz,len,dep,h,single,face,o){
   o=o||{}; const fm=o.frame||fm, fd=o.base||fd;
   bx(.04,h-.03,dep,fm,cx-len/2+.02,0,cz); bx(.04,h-.03,dep,fm,cx+len/2-.02,0,cz);
@@ -1422,11 +1426,12 @@ function bookcase(cx,cz,len,dep,h,single,face,o){
   for(let i=0;i<levels;i++) bx(len-.08,.024,dep-.02,fm,cx,y0+i*lh-(i?0:.0),cz).castShadow=false;
   const avail=single?dep-.06:dep/2-.035;
   (single?[face]:[1,-1]).forEach(s=>{const zb=backZ+s*.012;
-    for(let i=0;i<levels;i++){const yb=y0+i*lh+.024; let x=cx-len/2+.055; const end=cx+len/2-.07;
+    for(let i=0;i<levels;i++){const yb=y0+i*lh+.024; let x=cx-len/2+.055, run=0, rc=null, rt=0, rh=0, rd=0; const end=cx+len/2-.07;
       while(x<end){ if(rnd()<.06){ if(rnd()<.55&&x+.25<end){for(let k=0,kk=2+Math.floor(rnd()*3);k<kk;k++) addBook(x+.115,yb+.014+k*.028,zb+s*(avail-.09),.2-k*.008,.026,.15,0,o.pal?o.pal[Math.floor(rnd()*o.pal.length)]:null); x+=.25;} else x+=.06+rnd()*.2; continue;}
-        const t=.02+rnd()*.034, bh=Math.min(lh-.06,.19+rnd()*.1), bd=Math.min(avail,.15+rnd()*.06);
+        if(run--<=0){const P=o.pal||BOOKC; run=rnd()<.45?0:1+Math.floor(rnd()*7); rc=P[Math.floor(rnd()*P.length)]; rt=.02+rnd()*.034; rh=.2+rnd()*.085; rd=.15+rnd()*.06;}
+        const t=rt, bh=Math.min(lh-.06,rh), bd=Math.min(avail,rd);
         if(x+t>end) break; const lean=rnd()<.035?.16:0;
-        addBook(x+t/2+(lean?.02:0),yb+bh/2,zb+s*(avail-bd/2),t*.9,bh,bd,lean,o.pal?o.pal[Math.floor(rnd()*o.pal.length)]:null); if(!lean&&t>.03&&rnd()<.55) addTag(x+t/2,yb+.05,zb+s*(avail+.001),t*.72); x+=t+(lean?.05:0);} }});
+        addBook(x+t/2+(lean?.02:0),yb+bh/2,zb+s*(avail-bd/2),t*.9,bh,bd,lean,rc); if(!lean&&t>.03) addTag(x+t/2,yb+.05,zb+s*(avail+.001),t*.72); x+=t+(lean?.05:0);} }});
 }
 const badges={};
 function signPlate(l,x,z,ry){const g=l.sign, W=512, H=760;
@@ -1454,21 +1459,48 @@ LOCS.forEach(l=>{ if(l.kind!=='shelf'||l.wall) return; const b=l.box, cx=X(b[0])
 (function(){const PALR=['#ffffff','#f4f1ea','#ffffff','#e9eef2','#222428','#2b2e33','#b7d3ea','#8fb6d9','#e8c9d3','#d7d9d4','#f3ecd9','#1f4e79'].map(c=>new T.Color(c)), z=RZ0+.03+.25;
   const w20=S(262)*2;
   const units=[{cx:X(939)-S(262)/2,pal:PALR},{cx:X(939)+S(262)/2,pal:PALR}];
-  units.forEach(u=>bookcase(u.cx,z,S(262),.5,1.8,true,1,{frame:STEEL,base:STEELB,pal:u.pal}));
+  units.forEach(u=>bookcase(u.cx,z,S(262),.5,1.8,true,1,{frame:DKSTEEL,base:DKSTEEL,pal:u.pal}));
   [LOCS.find(l=>l.id==='s20')].forEach(l=>{pickBox(l.box,l.h,l.id); badges[l.id]=badge(String(l.n),X(l.box[0]),l.h+.5,z);});
   // ป้ายสีน้ำเงิน "วิจัย (Research)" บนตู้ชั้นที่ 20 และป้ายเลขวงกลมแดง–ขาวตามภาพจริง
   plate('วิจัย\n(Research)',.95,.3,X(939),1.97,z+.25,0,'#1f5fbf','#ffffff');
   [X(939)-S(262)/2,X(939)+S(262)/2].forEach((x,i)=>plate('20',.2,.2,x-.25*(i?-1:1)*0,1.97,z+.255,0,'#ffffff','#c01f2f'));
   pill('งานวิจัย · วิทยานิพนธ์ · วารสาร','#1f5fbf',X(939),2.7,z+.3);
 })();
-const nur=LOCS.find(l=>l.id==='nursing'); nur.h=.9; bookcase(X(592),RZ1-.23,S(604),.42,nur.h,true,-1,{levels:2,frame:woodMat('#c08a4e','120,75,30',.5),base:woodMat('#9a6a38','70,40,15',.5)}); (function(){const z0=RZ1-.23, top=nur.h, FW=woodMat('#c08a4e','120,75,30',.5);
-  [441,592,743].forEach(px=>bx(.035,top-.02,.42,FW,X(px),0,z0));                       // ฉากกั้นระหว่างช่อง
+const nur=LOCS.find(l=>l.id==='nursing'); nur.h=.9;
+/* ชั้นตำราหลัก สร้างตามภาพจริง: ชั้นไม้ 2 ระดับ 4 ช่อง หนังสืออยู่ชิดสองข้างมีที่กั้นหนังสือ ป้ายเขียวตั้งกลางช่อง แถบสีสันหนังสือแยกตามสาขา
+   (หันหน้าเข้าชั้น: ช่องที่ 4 อยู่ซ้ายสุด = ฝั่ง +x) แต่ละช่อง: [บน,ล่าง] = [หนังสือซ้าย, หนังสือขวา, สีแถบ, ป้าย] */
+const coreSign=(text,w)=>canvasTex(512,Math.round(512*.13/w),(c,W,H)=>{const g=c.createLinearGradient(0,0,W,H); g.addColorStop(0,'#8fd0a0'); g.addColorStop(.35,'#c9ead0'); g.addColorStop(.7,'#e2f4e0'); g.addColorStop(1,'#a5d68c'); c.fillStyle=g; c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(60,140,70,.35)'; c.lineWidth=5; [[0,H,W*.16,H*.2],[W,0,W*.86,H*.75],[W,H,W*.8,H*.45]].forEach(q=>{c.beginPath();c.moveTo(q[0],q[1]);c.quadraticCurveTo(q[2],q[1],q[2],q[3]);c.stroke();});
+  c.fillStyle='#e8742c'; c.beginPath(); c.arc(38,30,15,0,7); c.fill(); c.fillStyle='#f6d25a'; c.beginPath(); c.arc(38,30,8,0,7); c.fill();
+  const L=text.split('\n'); let fs=Math.min(60,H*.66/L.length); const f=()=>{c.font='700 '+fs+'px "IBM Plex Sans Thai","Noto Sans Thai",sans-serif';}; f(); while(L.some(t=>c.measureText(t).width>W-60)&&fs>14){fs--;f();}
+  c.fillStyle='#2a4fa8'; c.textAlign='center'; c.textBaseline='middle'; L.forEach((t,i)=>c.fillText(t,W/2+8,H/2+(i-(L.length-1)/2)*fs*1.25+2));});
+(function(){const zc=RZ1-.23, D=.42, zf=zc-D/2, FW=woodMat('#d09a55','130,80,30',.45), BK=woodMat('#8a5230','50,20,8',.55), top=nur.h;
+  const NAVY='#1f3a8c',CRIM='#d1294a',YEL='#f0d63a',ORG='#ea5a34',PNK='#ee5f86',GRN='#1f5b45',RED='#c4283a',WHT='#f4f3ee';
+  const SHELF={4:[[['#8fc3e0','#e0702c','#e9c16a','#2f3f93','#3556b0','#2f74c0'],['#2b4a78','#5fb0a8','#c0476e','#f3f1ec','#f3f1ec','#2f6fb5'],NAVY,['การพยาบาลพื้นฐาน']],
+     [['#d8d8dc','#5a2a7a','#3b8f8a','#8a2a6a','#35507a','#e0653a'],['#6a3b8a','#5f8fc0','#d8a640','#2b3550','#9ab8d8','#2c4a8a','#26262e'],WHT,['กฎหมายทางการพยาบาล','การบริหารการพยาบาล'],RED]],
+   3:[[['#243a7a','#e6dc5a','#f0e8a0','#5f8fc8','#1f7f8f','#c08a7a','#c7304a'],['#f2c4d4','#3a9fdc','#c23a8a','#3a5aa0','#ead9b0','#8fc8dc','#3a4fa0'],CRIM,['การพยาบาลมารดา-ทารก\nและการผดุงครรภ์']],
+     [['#f3f1ec','#e07a4a','#5fa8dc','#f3f1ec','#f3f1ec','#3a3a48'],['#4a3a8a','#2f7fc8','#3a4a9a'],YEL,['การพยาบาลสุขภาพจิต\nและจิตเวชศาสตร์']]],
+   2:[[['#4a2a7a','#2f5fb8','#7a6ac0','#2f8fd8','#e8e4da','#5fb0d8'],['#8a2a3a','#f3f1ec','#b8a0d0'],ORG,['การพยาบาลผู้ใหญ่และผู้สูงอายุ']],
+     [['#e8e08a','#3fa0a0','#7ab8dc','#4a4a58','#a070b0','#f0d8b0','#f0ece4'],['#e8e4e4','#8fc0e0'],ORG,[]]],
+   1:[[['#b82a6a','#7ac04a','#d83a7a','#a8cf3a','#c84a7a','#f0a898'],['#5a6a9a','#3a3a8a'],PNK,['การพยาบาลเด็กและวัยรุ่น']],
+     [['#7fc0a0','#8fc8dc','#5f98d0','#7a3030','#3a5fb0','#3a4560'],['#d8a060','#2f6f98','#6a9aa8'],GRN,['การพยาบาลอนามัยชุมชน\nและการรักษาโรคเบื้องต้น']]]};
+  const ENDS=['#2f6fb5','#e79ab4','#8fc3dc','#c4283a','#5fb0a0','#7d8488'], hx=h=>new T.Color(h), LV=[.45,.07]; let ek=0;
+  bx(S(604)+.04,.035,D+.03,FW,X(592),top-.035,zc); bx(S(604),.07,D,FW,X(592),0,zc); bx(S(604),.03,D,FW,X(592),.42,zc); bx(S(604),top-.05,.02,BK,X(592),.02,zc+D/2-.01);
+  [290,441,592,743,894].forEach(px=>bx(.04,top-.03,D,FW,X(px),0,zc));
+  SECTIONS.forEach(sc=>{const cx=X(sc.cx), hw=.735; SHELF[sc.sec].forEach((R,lv)=>{const y=LV[lv];
+    [R[0],R[1]].forEach((cols,side)=>{const dir=side?1:-1; let x=side?cx-hw+.0:cx+hw; const band=hx(side&&R[4]?R[4]:R[2]);   // side 0 = ซ้ายมือ (+x)
+      cols.forEach((h,i)=>{const t=.026+rnd()*(side?.022:.012), bh=.25+rnd()*.075, bd=.2+rnd()*.03, bxx=x+dir*t/2, bz=zf+.035+bd/2;
+        addBook(bxx,y+bh/2,bz,t*.94,bh,bd,0,hx(h)); addBook(bxx,y+.075,bz-.0015,t*.95,.03,bd+.003,0,band); addTag(bxx,y+.115,zf+.0325,t*.8); x+=dir*t;});
+      const em=stdc(hx(ENDS[ek++%ENDS.length]).getHex(),.4,.2); bx(.006,.17,.13,em,x+dir*.006,y,zf+.13); bx(.12,.004,.12,em,x+dir*.065,y,zf+.13).castShadow=false;});
+    const n=R[3].length; R[3].forEach((t,i)=>{const w=n>1?.36:.44, m=new T.Mesh(new T.PlaneGeometry(w,.13),new T.MeshStandardMaterial({map:coreSign(t,w),roughness:.35,side:T.DoubleSide}));
+      m.position.set(cx+(n>1?(i?-.2:.2):0),y+.068,zf+.09); m.rotation.set(.18,Math.PI,0); scene.add(m);});});});
+})();
+
+(function(){const z0=RZ1-.23, top=nur.h, FW=woodMat('#c08a4e','120,75,30',.5);
   const weave=new T.MeshStandardMaterial({roughness:.8,map:canvasTex(64,32,(c)=>{const cs=['#e74c3c','#f1c40f','#2ecc71','#3498db','#9b59b6','#f4f1ea','#e67e22','#ff7eb6'];
     for(let i=0;i<8;i++)for(let j=0;j<4;j++){c.fillStyle=cs[Math.floor(rnd()*cs.length)];c.fillRect(i*8,j*8,8,8);}})}), clay=std(0xc27a50,.85);
   function doll(x,z){cy(.035,.045,.09,clay,x,top,z,{seg:10}); const h=new T.Mesh(new T.SphereGeometry(.038,14,10),clay); h.position.set(x,top+.12,z); put(h);}
-  SECTIONS.forEach(S0=>{const cx=X(S0.cx), all=S0.signs.map(t=>[t,'#dcebf2','#7a6236']).concat(S0.pink?[['มุมหนังสือ/ตำราหลักทางการพยาบาล','#f4d3e0','#7a4a5a']]:[]);
-    const n=all.length, w=n>2?.42:(n===1?.8:.6), gap=n>2?.47:.36;
-    all.forEach((a,i)=>plate(a[0],w,.13,cx+(n===1?0:(n>2?(1-i)*gap:(i?-gap:gap))),top+.075,z0-.09,Math.PI,a[1],a[2]));   // ป้ายตั้งโต๊ะ (ซ้ายมือ = +x เมื่อหันหน้าเข้าชั้น)
+  SECTIONS.forEach(S0=>{
     pickBox([S0.cx,1760,151,70],top+.25,'n'+S0.sec);});
   plantPot(X(300),top,z0+.05,.38); plantPot(X(598),top,z0+.06,.38); plantPot(X(885),top,z0+.05,.38);
   cy(.075,.06,.11,weave,X(452),top,z0+.06,{seg:14}); cy(.075,.06,.11,weave,X(734),top,z0+.06,{seg:14}); cy(.07,.055,.1,weave,X(860),top,z0+.06,{seg:14});
@@ -1477,9 +1509,9 @@ const nur=LOCS.find(l=>l.id==='nursing'); nur.h=.9; bookcase(X(592),RZ1-.23,S(60
   const wg=WALLS[1].full; bx(.5,.03,.04,M.metal,X(255),1.05,RZ1-.03,{parent:wg});
   for(let i=0;i<5;i++){const x=X(232)+i*.105; bx(.09,.34,.035,std(i%2?0xe8822c:0x2fa84f,.7),x,.62,RZ1-.05,{parent:wg}); bx(.008,.1,.008,M.metal,x,.95,RZ1-.05,{parent:wg});}
 })(); pill('ตำราหลักการพยาบาล',nur.color,X(592),1.75,Z(1760));
-const res=LOCS.find(l=>l.id==='research'); res.h=1.05; bookcase(X(205),Z(1157),S(316),.6,res.h,false,0,{levels:3,frame:std(0xf3efe6,.6),base:std(0xe0762f,.7)}); pickBox(res.box,res.h,'research'); pill('ตำรา ป.โท',res.color,X(205),1.85,Z(1157));
+const res=LOCS.find(l=>l.id==='research'); res.h=1.05; bookcase(X(185),Z(1256),S(280),.46,res.h,false,0,{levels:3,frame:std(0xf3efe6,.6),base:std(0xe0762f,.7)}); pickBox(res.box,res.h,'research'); pill('ตำรา ป.โท',res.color,X(185),1.85,Z(1256));
 (function(){const im=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({roughness:.82}),bookM.length);
-  bookM.forEach((m,i)=>{im.setMatrixAt(i,m); im.setColorAt(i,bookCol[i]);}); im.instanceMatrix.needsUpdate=true; if(im.instanceColor) im.instanceColor.needsUpdate=true;
+  bookM.forEach((m,i)=>{im.setMatrixAt(i,m); im.setColorAt(i,bookCol[i].clone().convertSRGBToLinear());}); im.instanceMatrix.needsUpdate=true; if(im.instanceColor) im.instanceColor.needsUpdate=true;
   im.receiveShadow=true; im.frustumCulled=false; scene.add(im);
   const tg=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({color:0xf7f5ee,roughness:.7}),tagM.length); tagM.forEach((m,i)=>tg.setMatrixAt(i,m)); tg.instanceMatrix.needsUpdate=true; tg.frustumCulled=false; scene.add(tg);})();
 
@@ -1525,42 +1557,148 @@ function readChair(px,py,fx,fy,ci){ // หันหน้าเข้าหา (
   const back=add(new T.Mesh(BACK_GEO,TBLM)); back.position.set(0,.68,-.235); back.rotation.x=-.12;
   const pil=add(new T.Mesh(new T.SphereGeometry(1,16,10),cm)); pil.scale.set(.18,.16,.05); pil.position.set(0,.68,-.19); pil.rotation.x=-.12;
 }
-const tableBoxes=[];
-TABLES.forEach((t,ti)=>{const cx=X(t[0]),cz=Z(t[1]),rx=S(t[2]),rz=S(t[3]), w=rx*1.85, d=rz*1.85, rr=Math.min(w,d)*.3;
-  const top=new T.Mesh(new T.ExtrudeGeometry(roundRect(w,d,rr),{depth:.03,bevelEnabled:true,bevelThickness:.01,bevelSize:.015,bevelSegments:2,curveSegments:10}),TBLM);
-  top.rotation.x=-Math.PI/2; top.position.set(cx,.715,cz); put(top);
-  const lx=w/2-.16, lz=d/2-.14;
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(p=>{const l=new T.Mesh(new T.CylinderGeometry(.016,.012,.72,8),LEG); l.position.set(cx+p[0]*lx,.36,cz+p[1]*lz); l.rotation.set(p[1]*-.05,0,p[0]*.05); put(l);});
-  const bl=Math.hypot(lx*2,lz*2), ba=Math.atan2(lz*2,lx*2);
-  [1,-1].forEach(sg=>{const br=new T.Mesh(new T.BoxGeometry(bl,.012,.012),LEG); br.position.set(cx,.34,cz); br.rotation.y=sg*ba; put(br);});
-  basketPlant(cx+(rnd()-.5)*w*.15,.755,cz+(rnd()-.5)*d*.15,1);
-  if(ti%2===0){const q=bx(.21,.002,.15,QRM,cx-w*.25,.755,cz+d*.2,{ry:Math.PI/2}); q.castShadow=false;}
-  if(ti===1||ti===4){for(let k=0;k<5;k++) bx(.2,.04+rnd()*.02,.27,std(BOOKC[(k*5+ti)%BOOKC.length].getHex(),.8),cx+w*.28,.755+k*.05,cz-d*.22,{ry:(rnd()-.5)*.15});}
-  t[4].forEach((c,k)=>readChair(c[0],c[1],t[0],t[1],ti*3+k));
-  tableBoxes.push([t[0],t[1],t[2]*2,t[3]*2]);
-  const pb=new T.Mesh(new T.BoxGeometry(w,.8,d),noDraw); pb.position.set(cx,.4,cz); pb.userData.id='tables'; scene.add(pb); picks.push(pb);
-});
+/* ---------- รวมชิ้นส่วนเล็ก ๆ ที่ใช้วัสดุเดียวกันเป็นเมชเดียว (ลดภาระมือถือ) ---------- */
+function mergeGeo(list){let n=0; const gs=list.map(g=>{const q=g.index?g.toNonIndexed():g; n+=q.attributes.position.count; return q;}); const P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2); let o=0;
+  gs.forEach(g=>{P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);if(g.attributes.uv)U.set(g.attributes.uv.array,o*2);o+=g.attributes.position.count;});
+  const r=new T.BufferGeometry(); r.setAttribute('position',new T.BufferAttribute(P,3)); r.setAttribute('normal',new T.BufferAttribute(N,3)); r.setAttribute('uv',new T.BufferAttribute(U,2)); return r;}
+const V3=(x,y,z)=>new T.Vector3(x,y,z);
+const tubeGeo=(pts,r,seg)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>V3(p[0],p[1],p[2])),false,'catmullrom',.15),seg||24,r,7,false);
+function Batch(){const by=new Map(), root=new T.Matrix4();
+  const B={at(x,z,ry){root.makeRotationY(ry||0);root.setPosition(x,0,z);return B;},
+    geo(m,g,x,y,z,rx,ry,rz){const q=g.clone(); q.applyMatrix4(new T.Matrix4().compose(V3(x||0,y||0,z||0),new T.Quaternion().setFromEuler(new T.Euler(rx||0,ry||0,rz||0)),V3(1,1,1))); q.applyMatrix4(root); if(!by.has(m))by.set(m,[]); by.get(m).push(q); return B;},
+    box(m,w,h,d,x,yb,z,ry,rx){return B.geo(m,new T.BoxGeometry(w,h,d),x,yb+h/2,z,rx,ry);},
+    cyl(m,rt,rb,h,x,yb,z,seg){return B.geo(m,new T.CylinderGeometry(rt,rb,h,seg||14),x,yb+h/2,z);},
+    ball(m,r,x,y,z,sx,sy,sz){const g=new T.SphereGeometry(r,14,10); g.scale(sx||1,sy||1,sz||1); g.computeVertexNormals(); return B.geo(m,g,x,y,z);},
+    done(noCast){const g=new T.Group(); by.forEach((l,m)=>{const o=new T.Mesh(mergeGeo(l),m); o.castShadow=!noCast&&!m.transparent; o.receiveShadow=true; g.add(o);}); scene.add(g); return g;}};
+  return B;}
+
+/* ---------- โต๊ะอ่านหนังสือชุดใหม่ (ตามภาพจริง: ท็อปไม้เมเปิลสีอ่อน ขาเหล็กขาว รูร้อยสายสีดำ เก้าอี้สีฟ้าขาตัว C โครเมียม เท้าแขนดำ) ---------- */
+const MAPLE=woodMat('#dcc8a2','170,130,80',.42), WSTEEL=std(0xf3f4f3,.4,.1), CHROME=std(0xd4d8db,.18,.95), BLACKP=stdc(0x17191c,.45), CHBLUE=stdc(0x58add6,.62);
+const tableBoxes=[], EXTRA_OB=[], CHAIRS=[];
+(function(){const B=Batch();
+  TABLES.forEach(t=>{const w=S(t[2]), d=S(t[3]); B.at(X(t[0]),Z(t[1]));
+    B.box(MAPLE,w,.03,d,0,.715,0); B.box(WSTEEL,w-.06,.05,.04,0,.665,d/2-.04).box(WSTEEL,w-.06,.05,.04,0,.665,-d/2+.04).box(WSTEEL,.04,.05,d-.1,w/2-.05,.665,0).box(WSTEEL,.04,.05,d-.1,-w/2+.05,.665,0);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(p=>B.box(WSTEEL,.055,.67,.055,p[0]*(w/2-.045),0,p[1]*(d/2-.045)));
+    [-1,1].forEach(k=>{const g=new T.CylinderGeometry(.036,.036,.006,18); g.scale(1,1,1.5); B.geo(BLACKP,g,w/2-.11,.747,k*(d/2-.17));});
+    for(let i=0;i<t[4];i++) [-1,1].forEach(s=>CHAIRS.push([t[0]+s*(t[2]/2+15),t[1]+(i-(t[4]-1)/2)*(t[3]>120?64:52),s>0?-Math.PI/2:Math.PI/2]));
+    tableBoxes.push([t[0],t[1],t[2],t[3]]);
+    const pb=new T.Mesh(new T.BoxGeometry(w,.8,d),noDraw); pb.position.set(X(t[0]),.4,Z(t[1])); pb.userData.id='tables'; scene.add(pb); picks.push(pb);});
+  for(let i=0;i<5;i++) [-1,1].forEach(s=>CHAIRS.push([840+s*56,1185+(i-2)*56,s>0?-Math.PI/2:Math.PI/2]));       // โต๊ะยาวหน้าตู้ไม้ ข้างละ 5 ตัว
+  B.done();
+  // เก้าอี้: รูปทรงเดียว วาดซ้ำทุกตัว
+  const sh=(pts,dep,bev)=>{const p=new T.Shape(); p.moveTo(pts[0][0],pts[0][1]); p.splineThru(pts.slice(1).concat([pts[0]]).map(q=>new T.Vector2(q[0],q[1]))); const g=new T.ExtrudeGeometry(p,{depth:dep,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:4}); return g;};
+  const back=sh([[-.15,0],[0,-.02],[.15,0],[.2,.2],[.19,.38],[.1,.53],[0,.56],[-.1,.53],[-.19,.38],[-.2,.2]],.02,.022); back.applyMatrix4(new T.Matrix4().compose(V3(0,.5,-.24),new T.Quaternion().setFromEuler(new T.Euler(-.16,0,0)),V3(1,1,1)));
+  const seat=sh([[-.19,-.2],[0,-.21],[.19,-.2],[.22,0],[.2,.19],[0,.23],[-.2,.19],[-.22,0]],.03,.025); seat.applyMatrix4(new T.Matrix4().compose(V3(0,.485,.0),new T.Quaternion().setFromEuler(new T.Euler(Math.PI/2,0,0)),V3(1,1,1)));
+  const hinge=new T.BoxGeometry(.2,.14,.03); hinge.translate(0,.46,-.225);
+  const frame=[-1,1].map(s=>tubeGeo([[s*.21,.02,-.26],[s*.22,.02,.2],[s*.22,.06,.25],[s*.22,.24,.24],[s*.22,.41,.2],[s*.2,.43,.12],[s*.17,.43,-.18]],.013,30)); const xb=new T.CylinderGeometry(.013,.013,.42,8); xb.rotateZ(Math.PI/2); xb.translate(0,.02,-.26); frame.push(xb);
+  const arms=[-1,1].map(s=>tubeGeo([[s*.2,.44,.1],[s*.25,.52,.14],[s*.265,.63,.13],[s*.265,.66,0],[s*.255,.66,-.14],[s*.19,.66,-.27]],.017,22));
+  [[mergeGeo([back,seat,hinge]),CHBLUE],[mergeGeo(frame),CHROME],[mergeGeo(arms),BLACKP]].forEach(q=>{const im=new T.InstancedMesh(q[0],q[1],CHAIRS.length), m=new T.Matrix4();
+    CHAIRS.forEach((c,i)=>{m.makeRotationY(c[2]+(rnd()-.5)*.16); m.setPosition(X(c[0]),0,Z(c[1])); im.setMatrixAt(i,m);}); im.castShadow=true; im.receiveShadow=true; im.frustumCulled=false; scene.add(im);});
+})();
+
+/* ---------- ผนังกระจกกั้นห้องคลังหนังสือ + ประตูกระจกบานเปิดคู่ ---------- */
+const GLASS=new T.MeshStandardMaterial({color:0xd6ebec,roughness:.05,metalness:.1,transparent:true,opacity:.13,depthWrite:false}), ALU=std(0xb9bfc2,.35,.6), WAIN=woodMat('#b9783f','110,60,20',.5);
+(function(){const B=Batch(), up=Batch(), z=Z(PART_Z), a=X(PDOOR[0]), b=X(PDOOR[1]), H=2.1;
+  [[RX0,a],[b,RX1]].forEach(r=>{const L=r[1]-r[0], c=(r[0]+r[1])/2, n=Math.round(L/1.2);
+    B.box(WAIN,L,.8,.05,c,0,z).box(ALU,L,.05,.07,c,.8,z).box(ALU,L,.05,.07,c,H-.05,z).box(GLASS,L,H-.85,.01,c,.85,z); up.box(GLASS,L,CEIL-H,.01,c,H,z);
+    for(let i=0;i<=n;i++){B.box(ALU,.05,H,.07,r[0]+L*i/n,0,z); up.box(ALU,.05,CEIL-H,.07,r[0]+L*i/n,H,z);} EXTRA_OB.push([(c+6.45)*100,PART_Z,L*100,8]);});
+  B.box(ALU,b-a,.06,.07,(a+b)/2,H-.06,z); up.box(ALU,RW,.05,.07,0,CEIL-.06,z).box(GLASS,b-a,CEIL-H,.01,(a+b)/2,H,z);
+  [[a,1],[b,-1]].forEach(d=>{B.at(d[0]+d[1]*.03,z+.03,d[1]*-1.35); const s=d[1], w=.74;                         // บานประตูเปิดค้างไว้
+    B.box(GLASS,w,1.95,.01,s*w/2,.05,0).box(ALU,w,.06,.04,s*w/2,0,0).box(ALU,w,.05,.04,s*w/2,1.98,0).box(ALU,.05,2.03,.04,s*.025,0,0).box(ALU,.05,2.03,.04,s*(w-.025),0,0).box(ALU,w,.04,.04,s*w/2,.95,0).box(CHROME,.025,.3,.09,s*(w-.07),.85,0);});
+  B.done(); walkOnly.add(up.done(true));
+  // รถเข็นเหล็ก "จุดสำหรับพักหนังสือ" ข้างประตูกระจก
+  const C=Batch().at(X(1010),Z(926)), GS=std(0x9aa0a4,.35,.7); [.18,.5,.82].forEach(y=>C.box(GS,.36,.02,.6,0,y,0)); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(p=>C.box(GS,.025,.95,.025,p[0]*.17,.04,p[1]*.29).cyl(BLACKP,.03,.03,.03,p[0]*.17,.01,p[1]*.29,10));
+  [-1,1].forEach(s=>C.geo(GS,tubeGeo([[-.17,.95,s*.29],[-.15,1.02,s*.29],[0,1.04,s*.29],[.15,1.02,s*.29],[.17,.95,s*.29]],.013,14))); C.done(); EXTRA_OB.push([1010,926,38,62]);
+  plate('จุดสำหรับพักหนังสือ',.5,.15,X(990),.92,Z(926),-Math.PI/2,'#ffffff','#26303a');
+})();
+
+/* ---------- ต้นไม้ใบใหญ่ในตะกร้าสานบนขาตั้งไม้ ---------- */
+const leafGeo=(()=>{const p=new T.Shape(); p.moveTo(0,0); p.bezierCurveTo(.09,.02,.1,.14,0,.25); p.bezierCurveTo(-.1,.14,-.09,.02,0,0); const g=new T.ShapeGeometry(p,6), a=g.attributes.position; for(let i=0;i<a.count;i++) a.setZ(i,-Math.pow(a.getY(i)/.25,2)*.05+Math.abs(a.getX(i))*.25); g.computeVertexNormals(); return g;})();
+const LEAF=new T.MeshStandardMaterial({color:0x5aa648,roughness:.6,side:T.DoubleSide}), LEAF2=new T.MeshStandardMaterial({color:0x8cc45e,roughness:.6,side:T.DoubleSide}); [LEAF,LEAF2].forEach(m=>m.color.convertSRGBToLinear()); const STANDW=stdc(0x9a6a42,.8);
+function leaves(B,x,y,z,k,n){for(let i=0;i<n;i++){const a=i*2.4+rnd()*.5, t=.35+rnd()*.95, h=(.05+rnd()*.3)*k, g=leafGeo.clone(); g.scale(k*(.7+rnd()*.5),k*(.7+rnd()*.5),k); g.rotateX(t); g.rotateY(a); B.geo(i%3?LEAF:LEAF2,g,x+Math.sin(a)*.06*k,y+h,z+Math.cos(a)*.06*k); B.cyl(LEAF,.004*k,.004*k,h,x+Math.sin(a)*.04*k,y,z+Math.cos(a)*.04*k,4);}}
+function basketPot(B,x,y,z,k,n){B.cyl(WEAVE,.12*k,.1*k,.17*k,x,y,z,12); leaves(B,x,y+.16*k,z,k,n||14);}
+(function(){const B=Batch(); [[916,821],[916,668],[916,515],[350,699],[350,521]].forEach(p=>{const x=X(p[0]),z=Z(p[1]); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>B.box(STANDW,.03,.34,.03,x+q[0]*.12,0,z+q[1]*.12)); B.box(STANDW,.24,.02,.24,x,.14,z); basketPot(B,x,.17,z,1.05,15);}); B.done();})();
+
+/* ---------- โซนหน้าห้องกระจก: ตู้ไม้หนังสืออ้างอิง ชั้นวารสารเตี้ย ตู้กระจก ชั้นช่องสีม่วง–ส้ม โต๊ะตะกร้าสาน ชั้นแผ่นพับ ---------- */
+const CHERRY=woodMat('#5b2418','25,5,2',.3), CHERRYT=woodMat('#6d2f20','30,8,4',.22), MAROON=stdc(0x7a2a24,.45), CREAM=std(0xefe9dc,.6);
+const COVERS=['#2f5fb0','#7fb8dc','#e58aa8','#f2c14e','#3f9a86','#6d4a9e','#f3efe6','#d8573c','#a9c94a','#20386b'].map(c=>stdc(new T.Color(c).getHex(),.55));
+const cov=()=>COVERS[Math.floor(rnd()*COVERS.length)];
+(function(){const B=Batch(), pz=Z(PART_Z)+.04;
+  // ตู้ไม้สีเข้มบานกระจกโค้ง 4 บาน วางลูกโลก
+  (function(){const cx=X(818), w=1.7, d=.4, h=.98, z=pz+d/2, zf=z+d/2;
+    B.box(CHERRY,w,.08,d,cx,0,z).box(CHERRY,w,h-.08,.02,cx,.08,z-d/2+.01).box(CHERRYT,w+.08,.045,d+.06,cx,h,z).box(CHERRY,w,.03,d-.04,cx,.5,z);
+    const gl=new T.MeshStandardMaterial({color:0x2a2a2e,roughness:.08,metalness:.2,transparent:true,opacity:.35});
+    for(let i=0;i<=4;i++) B.box(CHERRY,i%4?.05:.06,h-.08,i%4?.05:d,cx-w/2+.03+i*(w-.06)/4,.08,i%4?zf-.025:z);
+    for(let i=0;i<4;i++){const x=cx-w/2+.03+(i+.5)*(w-.06)/4, iw=(w-.06)/4-.05; B.box(CHERRY,iw,.1,.03,x,.08,zf-.015).box(gl,iw,h-.18,.008,x,.18,zf-.02);
+      const s=new T.Shape(); s.moveTo(-iw/2,0); s.lineTo(-iw/2,.16); s.lineTo(iw/2,.16); s.lineTo(iw/2,0); s.absellipse(0,0,iw/2,.1,0,Math.PI,false,0); B.geo(CHERRY,new T.ExtrudeGeometry(s,{depth:.03,bevelEnabled:false,curveSegments:14}),x,h-.16,zf-.03); B.ball(CHROME,.012,x+(i%2?-1:1)*(iw/2-.03),.5,zf+.005);
+      [.11,.53].forEach(y=>{for(let xx=x-iw/2+.02;xx<x+iw/2-.03;){const t=.025+rnd()*.03; if(rnd()<.8) B.box(cov(),t*.9,.2+rnd()*.1,.18,xx+t/2,y,z-.02); xx+=t;}});}
+    const top=h+.045, gt=canvasTex(256,128,(c,W,H)=>{c.fillStyle='#4f9fb8';c.fillRect(0,0,W,H);c.fillStyle='#c9b878';[[40,30,34,20],[62,72,16,30],[128,40,26,14],[134,72,20,26],[186,36,50,22],[214,86,18,11],[128,122,128,7]].forEach(q=>{c.beginPath();c.ellipse(q[0],q[1],q[2],q[3],.3,0,7);c.fill();});c.strokeStyle='rgba(255,255,255,.4)';for(let i=1;i<8;i++){c.beginPath();c.moveTo(i*32,0);c.lineTo(i*32,H);c.stroke();}});
+    B.cyl(BLACKP,.09,.1,.02,cx,top,z,18).cyl(CHROME,.012,.012,.06,cx,top+.02,z,8); const gm=new T.Mesh(new T.SphereGeometry(.17,28,20),new T.MeshStandardMaterial({map:gt,roughness:.35})); gm.position.set(cx,top+.24,z); gm.rotation.z=.4; put(gm); B.geo(CHROME,new T.TorusGeometry(.185,.007,6,28,Math.PI),cx,top+.24,z,0,0,-Math.PI/2-.4);
+    basketPot(B,cx-.4,top,z,.85,16); basketPot(B,cx+.4,top,z,.85,16); plate('หนังสืออ้างอิง',.32,.08,cx,top+.05,zf-.03,0,'#f4eec2','#4a4a3a'); EXTRA_OB.push([818,PART_Z+24,170,44]);})();
+  // ชั้นเตี้ยกรอบสีแดงเข้ม รูปตัว L วางวารสาร
+  function low(cx,cz,len,alongX,face){const d=.3,h=.85, P=(m,w,hh,dd,o,y,q)=>alongX?B.box(m,w,hh,dd,cx+o,y,cz+q*face):B.box(m,dd,hh,w,cx+q*face,y,cz+o);
+    P(MAROON,len,.07,d,0,0,0); P(MAROON,len+.03,.04,d+.04,0,h,0); P(CREAM,len,h-.07,.02,0,.07,-d/2+.01); P(CREAM,len,.02,d-.03,0,.42,0); const n=Math.max(2,Math.round(len/.9)); for(let i=0;i<=n;i++) P(MAROON,.035,h,d,-len/2+i*len/n,0,0);
+    for(let x=-len/2+.12;x<len/2-.1;x+=.17){P(cov(),.15,.012+rnd()*.02,.22,x,h+.04,0); if(rnd()<.7) P(rnd()<.6?CREAM:cov(),.14,.05+rnd()*.12,.2,x,.44,0); if(rnd()<.5) P(rnd()<.5?CREAM:cov(),.14,.05+rnd()*.12,.2,x,.07,0);}}
+  low(X(205),pz+.15,S(320),true,1); low(RX0+.17,Z(1046),S(82),false,1); EXTRA_OB.push([205,PART_Z+20,324,36],[60,1046,34,84]);
+  // ตู้กระจกเหล็กสีเทา + ตู้ไม้บานกระจก ชิดผนังซ้าย (หันหน้าไปทาง +x)
+  const GC=stdc(0x9ba196,.45,.3), GLD=new T.MeshStandardMaterial({color:0x33413f,roughness:.08,transparent:true,opacity:.35}), OAK=woodMat('#c68a45','130,75,25',.42);
+  [[1120,.62,1.75,GC,0],[1190,.7,1.95,OAK,1]].forEach(q=>{const cz=Z(q[0]),w=q[1],h=q[2],m=q[3],d=.42,cx=RX0+.03+d/2,xf=cx+d/2;
+    B.box(m,.02,h,w,RX0+.04,0,cz).box(m,d,.05,w,cx,0,cz).box(m,d+.02,.05,w+.02,cx,h-.05,cz); [-1,1].forEach(s=>B.box(m,d,h,.03,cx,0,cz+s*(w/2-.015))); [.45,.85,1.25].forEach(y=>B.box(m,d-.05,.02,w-.04,cx,y,cz));
+    if(q[4]) B.box(m,.03,.7,w,xf-.015,0,cz); const y0=q[4]?.7:.05; [-1,1].forEach(s=>{B.box(GLD,.01,h-y0-.05,w/2-.05,xf-.01,y0,cz+s*w/4); [0,1].forEach(e=>B.box(m,.03,h-y0-.03,.04,xf-.01,y0,cz+s*(e?w/2-.02:.02))); B.box(CHROME,.03,.14,.012,xf+.02,1.05,cz+s*.045);}); B.box(m,.03,.05,w,xf-.01,y0+(h-y0)*.45,cz);
+    [.87,1.27].forEach(y=>{for(let z=cz-w/2+.05;z<cz+w/2-.08;){const t=.03+rnd()*.03; if(rnd()<.8) B.box(q[4]&&y<1?CREAM:cov(),.2,.2+rnd()*.08,t*.9,cx,y,z+t/2); z+=t;}}); EXTRA_OB.push([64,q[0],44,q[1]*100]);});
+  // ชั้นช่องสี่เหลี่ยม: ด้านซ้ายม่วง–ชมพู ด้านขวาส้ม ปลายโค้งสีน้ำเงิน
+  (function(){const cx=X(366), z0=Z(1012), z1=Z(1140), len=z1-z0, h=1.02, EDGE=std(0xe9dcc4,.6), PUR=stdc(0x5a3f9a,.6), ORA=stdc(0xe2602a,.6), BLU=stdc(0x3a35a8,.6), MAG=stdc(0xb8306a,.6);
+    B.box(EDGE,.44,.025,len,cx,h-.025,(z0+z1)/2).box(EDGE,.44,.03,len,cx,0,(z0+z1)/2).box(PUR,.012,h-.05,len,cx-.008,.03,(z0+z1)/2).box(ORA,.012,h-.05,len,cx+.008,.03,(z0+z1)/2);
+    [.345,.675].forEach(y=>B.box(PUR,.2,.022,len,cx-.112,y,(z0+z1)/2).box(ORA,.2,.022,len,cx+.112,y,(z0+z1)/2)); for(let i=0;i<=3;i++){const z=z0+i*len/3; B.box(i%2?MAG:PUR,.2,h-.05,.024,cx-.112,.03,z).box(ORA,.2,h-.05,.024,cx+.112,.03,z);}
+    [.0,.33,.66,h-.025].forEach((y,i)=>[[z1+.01,-Math.PI/2],[z0-.01,Math.PI/2]].forEach((e,k)=>B.geo(k?MAG:BLU,new T.CylinderGeometry(.21,.21,.025,20,1,false,e[1],Math.PI),cx,y+.0125,e[0])));
+    const AC=new T.MeshStandardMaterial({color:0xe8f4fa,roughness:.05,transparent:true,opacity:.3}); for(let i=0;i<4;i++){const z=z0+.18+i*.3; [-1,1].forEach(s=>B.box(cov(),.012,.24,.17,cx+s*.1,h+.02,z,0).box(AC,.005,.28,.2,cx+s*.115,h,z));} basketPot(B,cx,h,z1-.08,.7,12); EXTRA_OB.push([366,1076,44,170]);})();
+  // โต๊ะคลุมผ้าสีฟ้าวางตะกร้าสานจากวัสดุรีไซเคิล
+  (function(){const cx=X(372), cz=Z(1224), CL=stdc(0x5f8fce,.9); B.box(CL,.56,.72,1.08,cx,.01,cz); for(let i=0;i<9;i++) [-1,1].forEach(s=>B.cyl(CL,.022,.035,.7,cx+s*.28,.01,cz-.48+i*.12,8));
+    for(let i=0;i<13;i++){const k=.6+rnd()*.7, x=cx+(rnd()-.5)*.34, z=cz-.38+rnd()*.66; B.cyl(WEAVE,.1*k,.075*k,.15*k,x,.73,z,12);} for(let i=0;i<5;i++) B.cyl(WEAVE,.11,.085,.15,cx+(rnd()-.5)*.2,.86,cz-.28+i*.11,12); basketPot(B,cx+.12,.73,cz+.42,.75,16); basketPot(B,cx-.14,.73,cz+.4,.6,12); EXTRA_OB.push([372,1224,60,110]);})();
+  // ชั้นเหล็กวางแผ่นพับ ข้างประตูกระจก
+  (function(){B.at(X(458),Z(1012),.12); B.box(ALU,.5,.02,.42,0,0,0).box(ALU,.05,1.4,.05,0,0,0); [.35,.7,1.05,1.36].forEach(y=>[-1,1].forEach(s=>{B.box(ALU,.56,.012,.24,0,y,s*.13,0,s*.45); for(let i=0;i<3;i++) B.box(cov(),.15,.012,.2,-.18+i*.18,y+.012,s*.13,0,s*.45);})); B.at(0,0); EXTRA_OB.push([458,1012,54,46]);})();
+  B.done();
+})();
+
+/* ---------- มุมโซฟา + โต๊ะกลาง + ชั้นวารสารเอียง ---------- */
+(function(){const B=Batch(), TEAK=woodMat('#4a2416','20,6,2',.28), LEA=stdc(0x2f9cc0,.35), xw=RX1-.04;
+  const plaid=(a)=>new T.MeshStandardMaterial({roughness:.95,map:canvasTex(128,128,(c)=>{c.fillStyle=a[0];c.fillRect(0,0,128,128);for(let i=0;i<8;i++){c.globalAlpha=.75;c.fillStyle=a[1+i%(a.length-1)];c.fillRect(i*16+3,0,7,128);c.globalAlpha=.4;c.fillRect(0,i*16+3,128,6);}})});
+  const P1=plaid(['#7a2f6a','#e8742c','#f3e6d0','#2a2550','#d1294a']), P2=plaid(['#3f1f3a','#5a2f55','#2a1428']);
+  function sofa(z0,n,cush){const sw=.58, len=n*sw+.16, cz=z0+len/2, cx=xw-.38;
+    B.box(TEAK,.7,.09,len-.1,cx,.24,cz); [0,1].forEach(e=>{const z=e?z0+len-.05:z0+.05; [-.33,.3].forEach((o,k)=>B.cyl(TEAK,.045,.05,k?.86:.62,cx+o,0,z,12).ball(TEAK,.055,cx+o,k?.86:.63,z)); B.box(TEAK,.7,.05,.08,cx-.02,.56,z); B.cyl(TEAK,.055,.035,.1,cx-.33,.3,z,12);}); B.box(TEAK,.05,.1,len-.1,cx+.32,.78,cz);
+    const seat=(()=>{const g=new T.ExtrudeGeometry(roundRect(.56,sw-.05,.05),{depth:.07,bevelEnabled:true,bevelThickness:.025,bevelSize:.02,bevelSegments:3}); g.rotateX(-Math.PI/2); return g;})(), bk=seat.clone(); bk.rotateZ(Math.PI/2-.2);
+    for(let i=0;i<n;i++){const z=z0+.08+sw*(i+.5); B.geo(LEA,seat,cx-.03,.36,z).geo(LEA,bk,cx+.3,.71,z); if(cush[i]){const g=new T.BoxGeometry(.1,.4,.4,6,8,8), a=g.attributes.position; for(let k=0;k<a.count;k++){const u=1-Math.pow(Math.abs(a.getY(k))/.2,4), v=1-Math.pow(Math.abs(a.getZ(k))/.2,4); a.setX(k,a.getX(k)*(.25+1.1*Math.max(0,u*v)));} g.computeVertexNormals(); B.geo(cush[i]===1?P1:P2,g,cx+.08,.66,z,(rnd()-.5)*.25,0,-.3);}}
+    return z0+len;}
+  let e=sofa(Z(1478),3,[1,2,1]); sofa(e+.06,1,[2]);
+  const tx=X(1100), tz=Z(1570), tw=.52, tl=1.05; B.box(TEAK,tw,.045,tl,tx,.43,tz).box(TEAK,tw-.08,.06,tl-.1,tx,.37,tz); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(p=>B.cyl(TEAK,.035,.03,.4,tx+p[0]*(tw/2-.05),0,tz+p[1]*(tl/2-.05),12).ball(TEAK,.045,tx+p[0]*(tw/2-.05),.2,tz+p[1]*(tl/2-.05)));
+  [-1,1].forEach(s=>B.box(TEAK,.03,.03,tl-.1,tx+s*(tw/2-.05),.12,tz)); for(let i=0;i<8;i++) B.box(TEAK,tw-.1,.015,.03,tx,.135,tz-tl/2+.13+i*.113);
+  B.ball(std(0x6f6a55,.4),.07,tx,.53,tz-.2,1,.8,1); for(let i=0;i<6;i++) B.cyl(LEAF,.007,.007,.16+rnd()*.1,tx+(rnd()-.5)*.05,.55,tz-.2+(rnd()-.5)*.05,6); leaves(B,tx,.64,tz-.2,.7,16); B.box(M.paper,.14,.003,.1,tx,.476,tz+.15);
+  EXTRA_OB.push([1100,1570,52,105]);
+  // ชั้นเอียงวางวารสาร/นิตยสาร ถาดเหล็กสีเขียวมะกอก ข้างไม้
+  const OLIVE=stdc(0x8b8f6c,.5,.15), SIDE=woodMat('#c9964f','130,80,30',.45);
+  function slant(cx,cz,len,ry,label){B.at(cx,cz,ry); [-1,1].forEach(s=>B.box(SIDE,.04,1.85,.42,s*len/2,0,0)); B.box(SIDE,len,.05,.42,0,1.82,0).box(OLIVE,len,1.75,.02,0,.05,-.18);
+    for(let r=0;r<5;r++){const y=.12+r*.34; B.box(OLIVE,len-.05,.34,.012,0,y,.03,0,-.55).box(OLIVE,len-.05,.035,.03,0,y-.0,.13); for(let x=-len/2+.16;x<len/2-.1;x+=.24) if(rnd()<.85) B.box(cov(),.19,.26,.012,x,y+.05,.05,0,-.55);}
+    B.at(0,0); const c=Math.cos(ry), s=Math.sin(ry); plate(label,Math.min(.9,len*.6),.16,cx+s*.215,1.98,cz+c*.215,ry,'#1f5fbf','#ffffff');}
+  slant(X(745),Z(1555),1.5,0,'วารสารทางการพยาบาล'); slant(X(1130),RZ1-.23,1.7,Math.PI,'นิตยสาร / วารสาร');
+  EXTRA_OB.push([745,1555,154,46],[1130,1777,174,46]); B.done(); pickBox([1207,1600,76,262],.95,'sofa'); pill('มุมโซฟานั่งพัก','#2b8fb0',X(1190),1.7,Z(1600));
+})();
 
 /* ---------- เคาน์เตอร์บรรณารักษ์ (รูปตัว L) ---------- */
 (function(){
-  const fx=X(208), fz=Z(1434), sx=X(332), sz=Z(1311);
+  const fx=X(208), fz=Z(1434), sx=X(332), sz=Z(1353);
   const CW=woodMat('#c08a4e','120,75,30',.5), CWT=woodMat('#b47a40','100,60,20',.35);
   bx(S(320),1.02,S(74),CW,fx,0,fz); bx(S(320)+.08,.045,S(74)+.1,CWT,fx,1.02,fz);
-  bx(S(72),1.02,S(172),CW,sx,0,sz); bx(S(72)+.1,.045,S(172),CWT,sx,1.02,sz+.0);
+  bx(S(72),1.02,S(88),CW,sx,0,sz); bx(S(72)+.1,.045,S(88),CWT,sx,1.02,sz+.0);
   for(let k=0;k<14;k++) bx(.006,.95,.006,std(0x8a5a2c,.6),fx-S(320)/2+.15+k*S(320)/14,.04,fz+S(74)/2+.004).castShadow=false; // ร่องไม้แนวตั้งหน้าเคาน์เตอร์
   plate('จุดให้บริการยืม – คืนหนังสือ',.62,.17,X(150),1.16,fz+S(74)/2+.03,0,'#f6e27a','#3b3320');  // ป้ายเหลืองตั้งบนเคาน์เตอร์
   // จอ + คีย์บอร์ด + ป้ายตั้งโต๊ะ + กองหนังสือรอคืน
   [[125,0],[235,0]].forEach(p=>{const mx=X(p[0]); bx(.5,.3,.03,M.dark,mx,1.2,fz-.08); bx(.46,.26,.005,M.screen,mx,1.22,fz-.098); bx(.05,.14,.05,M.dark,mx,1.065,fz-.06); bx(.2,.012,.14,M.dark,mx,1.065,fz-.06); bx(.36,.015,.12,M.dark,mx,1.065,fz-.25);});
   for(let k=0;k<4;k++) bx(.2,.03,.27,std(BOOKC[(k*3)%BOOKC.length].getHex(),.8),X(318),1.065+k*.03,fz+.02,{ry:.1*k});
-  pickBox([208,1434,320,74],1.1,'counter'); pickBox([332,1311,72,172],1.1,'counter');
+  pickBox([208,1434,320,74],1.1,'counter'); pickBox([332,1353,72,88],1.1,'counter');
   officeChair(113,1335,113,1434); officeChair(177,1331,177,1434);
   plantPot(X(60),1.065,fz+.02,.55);                                               // ต้นไม้บนเคาน์เตอร์
   const bell=new T.Mesh(new T.SphereGeometry(.05,16,8,0,Math.PI*2,0,Math.PI/2),std(0xd4af37,.3,.9)); bell.position.set(X(185),1.065,fz+.2); put(bell);
   bx(.26,.2,.02,M.paper,X(285),1.065,fz+.22,{rx:-.2});                             // ป้ายตั้งโต๊ะ
-  (function(){const g=new T.Group(); g.position.set(X(235),0,Z(1268)); g.rotation.y=.05; scene.add(g);                   // รถเข็นหนังสือ
-    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(p=>{bx(.03,.95,.03,M.metal,p[0]*.36,.06,p[1]*.19,{parent:g}); cy(.035,.035,.03,M.dark,p[0]*.36,0,p[1]*.19,{parent:g,seg:10}).rotation.x=Math.PI/2;});
-    [.2,.55,.9].forEach((y,i)=>{bx(.78,.025,.42,M.wood,0,y,0,{parent:g}); if(i<2){let x=-.34; while(x<.3){const t=.03+rnd()*.03,h=.2+rnd()*.08; bx(t*.9,h,.17,std(BOOKC[Math.floor(rnd()*BOOKC.length)].getHex(),.8),x+t/2,y+.025,0,{parent:g}); x+=t; if(rnd()<.12)x+=.08;}}});
-  })();
   pill('บรรณารักษ์ ยืม–คืน','#1f8a7d',fx,2.3,Z(1400));
 })();
 
@@ -1582,7 +1720,16 @@ TABLES.forEach((t,ti)=>{const cx=X(t[0]),cz=Z(t[1]),rx=S(t[2]),rz=S(t[3]), w=rx*
     plate('บริการสืบค้นฐานข้อมูล\nและบริการยืมหนังสือด้วยตนเอง',.48,.15,cx+.002,1.085,Z(py),-Math.PI/2,'#e3eef5','#5a4a2a');});
   // ป้ายตั้ง (roll-up) ฐานข้อมูลออนไลน์ ปลายโต๊ะ
   (function(){const bxp=RX1-.3, bzp=Z(1416)+.35; bx(.06,.05,.5,M.dark,bxp,0,bzp);
-    plate('ฐานข้อมูลออนไลน์\nCINAHL\nEBSCO\nMEDLINE\nNursing Reference\neBooks',.5,1.55,bxp-.035,.85,bzp,-Math.PI/2,'#1f3f6b','#ffffff');})();
+    const rt=canvasTex(400,1240,(c,W,H)=>{const F='"IBM Plex Sans Thai","Noto Sans Thai",sans-serif', rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
+      c.fillStyle='#eef1f6';c.fillRect(0,0,W,H);c.fillStyle='#1c2a5e';c.fillRect(0,0,W,250);c.fillStyle='#fff';c.font='600 38px '+F;c.fillText('New CINAHL Package',22,92);c.font='500 19px '+F;c.fillText('ฐานข้อมูลสำหรับทุกวิทยาลัย',22,136);c.fillText('คณะพยาบาลศาสตร์',22,164);
+      c.fillStyle='#fff';c.fillRect(22,196,240,36);c.fillStyle='#a3324a';c.fillRect(226,196,36,36);c.fillStyle='#777';c.font='500 20px '+F;c.fillText('search',34,221);c.fillStyle='#a3324a';c.fillRect(22,270,220,190);c.fillStyle='#8fc7d8';c.fillRect(32,280,200,170);
+      c.fillStyle='#4fa3a8';rr(90,350,90,100,30);c.fill();c.fillStyle='#e9c3a4';c.beginPath();c.arc(135,335,30,0,7);c.fill();c.fillStyle='#3a2a22';c.beginPath();c.arc(135,322,31,Math.PI,0);c.fill();
+      c.fillStyle='#1c2a5e';rr(120,490,300,570,20);c.fill();['CINAHL Complete','EBSCO Discovery','MEDLINE complete','Nursing Reference','eBooks Nursing'].forEach((t,i)=>{const y=512+i*108;c.fillStyle='#235a8a';rr(60,y,270,88,14);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(62,y+44,40,0,7);c.fill();c.strokeStyle='#235a8a';c.lineWidth=4;c.stroke();c.font='600 21px '+F;c.fillText(t,112,y+34);c.globalAlpha=.6;c.fillRect(112,y+48,170,5);c.fillRect(112,y+60,140,5);c.globalAlpha=1;
+        c.fillRect(342,y+16,50,50);c.fillStyle='#111';for(let a=0;a<8;a++)for(let b=0;b<8;b++)if((a*7+b*5+i*3+a*b)%3)c.fillRect(346+a*5,y+20+b*5,5,5);});
+      c.fillStyle='#4a4f5c';c.font='700 46px Georgia,serif';c.textAlign='center';c.fillText('EBSCO',W/2,1140);});
+    const rm=new T.Mesh(new T.PlaneGeometry(.55,1.7),new T.MeshStandardMaterial({map:rt,roughness:.5,side:T.DoubleSide})); rm.position.set(bxp-.035,.9,bzp); rm.rotation.y=-Math.PI/2; scene.add(rm);
+  
+})();
   pickBox([1158,1246,140,340],1.3,'pc'); pill('คอมพิวเตอร์ 4 เครื่อง','#3d6fb3',cx,2.1,cz);
 })();
 
@@ -1609,9 +1756,9 @@ TABLES.forEach((t,ti)=>{const cx=X(t[0]),cz=Z(t[1]),rx=S(t[2]),rz=S(t[3]), w=rx*
     [-1,1].forEach(sd=>P(.34,1.8,.05,curtain,sd*(w/2+.2),-.3,inward*.08)); P(w+.9,.04,.04,M.metal,0,1.55,inward*.08);}
   const top=WALLS[0].full, right=WALLS[2].full, leftA=WALLS[3].full, leftB=WALLS[4].full;
   [-4.0,-1.4].forEach(x=>windowAt(top,x,RZ0+.02,true,1));   // หน้าต่างบานเดียวที่ตู้ 19–20 ไม่บัง
-  [-6.6,-3.6,-.6,2.6,4.25].forEach(z=>windowAt(right,RX1-.02,z,false,-1));
+  [-6.6,-3.6,-.6,2.6,4.25,6.85].forEach(z=>windowAt(right,RX1-.02,z,false,-1));
   // บัวไม้ครึ่งผนัง
-  const WN=woodMat('#c79a63','120,80,35',.6);
+  const WN=woodMat('#b9783f','110,60,20',.5);
   WALLS.forEach(W=>{const along=W.nz!==0, len=along?W.w-WT*2:W.d, o=WT/2+.011; const b=bx(along?len:.02,.9,along?.02:len,WN,W.x-W.nx*o,0,W.z-W.nz*o,{parent:W.full}); b.castShadow=false; bx(along?len:.04,.03,along?.04:len,WN,W.x-W.nx*(o+.01),.9,W.z-W.nz*(o+.01),{parent:W.full}).castShadow=false;});
   // บอร์ดประชาสัมพันธ์กรอบไม้ + นาฬิกา เหนือมุมตำราหลัก
   (function(){const g=WALLS[1].full, bxc=X(592), z=RZ1-.03, bw=5.2;
@@ -1640,7 +1787,7 @@ scene.traverse(o=>{const m=o.material; if(m&&m.isMeshStandardMaterial) m.envMapI
 BUILD_STAGE=-1;
 /* ---------- ภาพจริงของห้องสมุด: ไอคอนกล้องบนแผนผัง → เปิดภาพเต็มจอ ลากมองรอบ / ซูมได้ ----------
    at = ตำแหน่งไอคอน (พิกัดพิกเซลบนไฟล์แผนผัง PDF), loc = จุดบนแผนผังที่เกี่ยวข้อง (null = ไม่มีในแผนผัง) */
-const PHOTO_SRC=["img/x-34882cf264.jpg", "img/x-e34fe1b587.jpg", "img/x-d17913a90e.jpg", "img/x-da9a4c5b7e.jpg", "img/x-eb03a69cdb.jpg", "img/x-18be8cfcbc.jpg", "img/x-047df1b1cf.jpg", "img/x-8ab49c1781.jpg", "img/x-799a25bdc3.jpg", "img/x-f1db9ed91a.jpg", "img/x-e722200d78.jpg", "img/x-fc9ce8cde1.jpg", "img/x-85dc225ddc.jpg", "img/x-2241416529.jpg", "img/x-cc0a2db72a.jpg", "img/x-0a392a1362.jpg", "img/x-5a28bdeda4.jpg", "img/x-92c943db08.jpg", "img/x-33f537e948.jpg", "img/x-6464d8dcbd.jpg", "img/x-5f2a29e39c.jpg", "img/x-1fa83d7e1d.jpg", "img/x-b6c3ad2024.jpg", "img/x-4a8497374e.jpg", "img/x-774d791d8c.jpg", "img/x-a9847e8529.jpg", "img/x-016e72c35e.jpg", "img/x-6dcc3de736.jpg", "img/x-3d7094a189.jpg", "img/x-d4a58f6649.jpg", "img/x-73c978ff7d.jpg", "img/x-5b1e5e4adb.jpg", "img/x-7f0c136091.jpg", "img/x-d7057d7a03.jpg", "img/x-4a9f9f691c.jpg", "img/x-e6e0af0335.jpg", "img/x-d05fb269b8.jpg", "img/x-fd1fc0147a.jpg", "img/x-8c55072a97.jpg", "img/x-bc107688dd.jpg","img/x-3bc7ee934f.jpg"];
+const PHOTO_SRC=["img/x-34882cf264.jpg", "img/x-e34fe1b587.jpg", "img/x-d17913a90e.jpg", "img/x-da9a4c5b7e.jpg", "img/x-eb03a69cdb.jpg", "img/x-18be8cfcbc.jpg", "img/x-047df1b1cf.jpg", "img/x-8ab49c1781.jpg", "img/x-799a25bdc3.jpg", "img/x-e3e1f5d02c.jpg", "img/x-a606b118b7.jpg", "img/x-d3f35bf464.jpg", "img/x-24914ef1b1.jpg", "img/x-cc3eb8a79e.jpg", "img/x-cc0a2db72a.jpg", "img/x-0a392a1362.jpg", "img/x-2bc41006e8.jpg", "img/x-b0d22c84cb.jpg", "img/x-471279f396.jpg", "img/x-6464d8dcbd.jpg", "img/x-5f2a29e39c.jpg", "img/x-1fa83d7e1d.jpg", "img/x-b6c3ad2024.jpg", "img/x-4a8497374e.jpg", "img/x-774d791d8c.jpg", "img/x-a9847e8529.jpg", "img/x-016e72c35e.jpg", "img/x-6dcc3de736.jpg", "img/x-3d7094a189.jpg", "img/x-d4a58f6649.jpg", "img/x-73c978ff7d.jpg", "img/x-5b1e5e4adb.jpg", "img/x-7f0c136091.jpg", "img/x-d7057d7a03.jpg", "img/x-4a9f9f691c.jpg", "img/x-e6e0af0335.jpg", "img/x-d05fb269b8.jpg", "img/x-fd1fc0147a.jpg", "img/x-8c55072a97.jpg", "img/x-bc107688dd.jpg", "img/x-3bc7ee934f.jpg", "img/x-3c8730aebb.jpg"];
 const PHOTO_GROUPS=[
  {title:'ทางเข้า–ออก ห้องสมุด',desc:'ประตูกระจกหน้าห้องสมุด มีป้ายเวลาเปิดทำการ และประตูหมุนแยกช่องทางเข้า–ทางออก',photos:[0,1],at:[175,1613],loc:'door'},
  {title:'เคาน์เตอร์บริการยืม–คืนหนังสือ',desc:'ติดต่อบรรณารักษ์เพื่อยืม คืน หรือต่ออายุการยืมหนังสือ',photos:[2],at:[208,1434],loc:'counter'},
@@ -1654,9 +1801,10 @@ const PHOTO_GROUPS=[
  {title:'มุมหนังสือตำราอ่านเสริม 5 สาขาหลัก',desc:'ชั้นช่องลายโมเสก มีป้ายแยกตามสาขาวิชา',photos:[6],at:[345,1505],loc:null},
  {title:'มุมหนังสือตำรา ป.โท',desc:'ชั้นจัดแสดงหนังสือตำราสำหรับนักศึกษาปริญญาโท',photos:[7],at:[205,1157],loc:'research'},
  {title:'จุดสืบค้นหนังสือด้วยคอมพิวเตอร์ (4 เครื่อง)',desc:'คอมพิวเตอร์ 4 เครื่องบนโต๊ะไม้สูงริมหน้าต่าง สำหรับบริการสืบค้นฐานข้อมูลและบริการยืมหนังสือด้วยตนเอง ข้างโต๊ะมีป้ายฐานข้อมูลออนไลน์ เช่น CINAHL, EBSCO, MEDLINE',photos:[8,14,15],at:[1158,1246],loc:'pc'},
- {title:'โต๊ะอ่านหนังสือ ฝั่งมุมตำรา ป.โท',desc:'โต๊ะท็อปลายไม้สีเทา เก้าอี้มีเบาะและหมอนพิงหลากสี กลางโต๊ะมีกระถางต้นไม้ในตะกร้าสาน ใกล้ชั้นวารสารและมุมตำรา ป.โท',photos:[16],at:[156,1006],loc:null},
- {title:'โต๊ะอ่านหนังสือ ฝั่งคอมพิวเตอร์',desc:'โต๊ะอ่านหนังสือติดกับจุดสืบค้นคอมพิวเตอร์ นั่งอ่านหนังสือหรือสืบค้นข้อมูลได้',photos:[17],at:[945,1032],loc:null},
- {title:'โต๊ะอ่านหนังสือ กลางห้อง',desc:'โต๊ะอ่านหนังสือระหว่างแถวชั้นหนังสือเหล็ก บางโต๊ะมีแผ่น QR code วางไว้',photos:[18,19,20],at:[600,417],loc:'tables'},
+ {title:'โต๊ะอ่านหนังสือ ฝั่งมุมตำรา ป.โท',desc:'โต๊ะไม้สีอ่อนขาขาว เก้าอี้สีฟ้า 2 โต๊ะ ล้อมด้วยชั้นเตี้ยวางวารสาร ตู้กระจก และชั้นช่องสีม่วง–ชมพู ติดผนังกระจกห้องคลังหนังสือ',photos:[16],at:[215,1114],loc:null},
+ {title:'โต๊ะอ่านหนังสือ ฝั่งคอมพิวเตอร์',desc:'โต๊ะยาวต่อกัน 2 ตัวข้างจุดสืบค้นคอมพิวเตอร์ ด้านในมีตู้ไม้หนังสืออ้างอิงวางลูกโลก และประตูกระจกเข้าคลังหนังสือ',photos:[17],at:[840,1185],loc:null},
+ {title:'โต๊ะอ่านหนังสือ กลางห้อง',desc:'โต๊ะอ่านหนังสือ 5 ตัวเรียงตามทางเดินกลางระหว่างแถวชั้นหนังสือเหล็ก เก้าอี้สีฟ้าโต๊ะละ 4 ตัว',photos:[18],at:[600,404],loc:'tables'},
+ {title:'มุมโซฟานั่งพัก',desc:'โซฟาไม้เบาะสีฟ้าพร้อมหมอนผ้าขาวม้าและโต๊ะกลาง ริมหน้าต่างข้างป้ายฐานข้อมูล EBSCO และชั้นวารสาร',photos:[41],at:[1200,1590],loc:'sofa'},
  {title:'ชั้นหนังสือที่ 20 · งานวิจัยและวิทยานิพนธ์',desc:'ตู้ยาว 2 ตู้วางเคียงกันชิดผนังด้านใน ป้าย “วิจัย (Research)” เก็บงานวิจัย วิทยานิพนธ์ และวารสารเข้าปกเย็บเล่ม (ฉบับภาษาไทยและภาษาต่างประเทศ)',photos:[21],at:[808,56],loc:'s20'},
  {title:'คลังหนังสือตำรา 20 ชั้น',desc:'ชั้นหนังสือเหล็กมีเลขชั้นติดด้านบน (แถวซ้าย 1–8 แถวขวา 9–18 ตู้ผนังด้านใน 19–20) และโต๊ะนั่งอ่านเรียงตามทางเดินกลาง',photos:[9],at:[1070,503],loc:null,stacks:true},
  {title:'ป้ายชั้นหนังสือที่ 1',desc:"หมวด หนังสืออ้างอิง · เลขเรียก อ AE 90.T5 – อ WZ 100",photos:[22,9],at:null,loc:'s1',sign:true},
@@ -1784,7 +1932,7 @@ function addBox(b,h){
   const pin=new T.Mesh(new T.ConeGeometry(.24,.55,14),pathMat); pin.rotation.x=Math.PI; pin.position.set(X(b[0]),h+1.3,Z(b[1])); pin.userData.y=h+1.3; selGroup.add(pin); pins.push(pin);
 }
 function addPath(loc){
-  const p=[DOOR,[loc.aisle,DOOR[1]],[loc.aisle,loc.approach[1]],loc.approach].map(q=>new T.Vector3(X(q[0]),.06,Z(q[1])));
+  const p=[DOOR,...routeTo(loc)].map(q=>new T.Vector3(X(q[0]),.06,Z(q[1])));
   pathPts=p; pathLen=0; const segs=[];
   for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1],len=a.distanceTo(b); if(len<.01) continue; segs.push(len); pathLen+=len;
     const horiz=Math.abs(b.x-a.x)>Math.abs(b.z-a.z), m=new T.Mesh(new T.BoxGeometry(horiz?len+.16:.16,.03,horiz?.16:len+.16),pathMat); m.position.set((a.x+b.x)/2,.05,(a.z+b.z)/2); selGroup.add(m);}
@@ -1874,7 +2022,7 @@ function setMode(m,instant){mode=m; $('m3-3d').setAttribute('aria-pressed',m==='
 /* ---------- โหมดเดินชม (มุมมองบุคคลที่หนึ่ง) ---------- */
 const EYE=1.6, RAD=.13, walk={on:false,x:0,z:0,yaw:0,pitch:0,jx:0,jy:0,keys:{},guide:null,dist:0};
 const OBST=[]; const ob=(b,k)=>OBST.push([X(b[0]-b[2]/2*(k||1)),X(b[0]+b[2]/2*(k||1)),Z(b[1]-b[3]/2*(k||1)),Z(b[1]+b[3]/2*(k||1))]);
-LOCS.forEach(l=>{if(l.box&&l.id!=='door') ob(l.box);}); ob([332,1311,72,172]); tableBoxes.forEach(b=>ob(b,.8));
+LOCS.forEach(l=>{if(l.box&&l.id!=='door') ob(l.box);}); ob([332,1353,72,88]); tableBoxes.forEach(b=>ob(b)); EXTRA_OB.forEach(b=>ob(b));
 const DMID=(dz0+dz1)/2;
 function canStand(x,z){
   const inRoom=x>RX0+RAD&&x<RX1-RAD&&z>RZ0+RAD&&z<RZ1-RAD, inDoor=x>RX0-WT-2.8&&x<=RX0+RAD+.01&&z>dz0+.3&&z<dz1-.3;
@@ -1892,7 +2040,7 @@ function enterWalk(loc){ INTRO.finish();
   const pts=[]; const door=[X(DOOR[0])+.5,DMID+.26];
   if(Math.hypot(walk.x-door[0],walk.z-door[1])>1.2||walk.x<RX0){walk.x=RX0-WT-2.4; walk.z=DMID+.26; walk.yaw=yawTo(1,0);}
   pts.push([walk.x,walk.z],door,[RX0+2.45,DMID+.26]);
-  if(loc&&loc.approach){[[loc.aisle,DOOR[1]],[loc.aisle,loc.approach[1]],loc.approach].forEach(q=>pts.push([X(q[0]),Z(q[1])])); startGuide(pts,[X(loc.box[0]),Z(loc.box[1])]);}
+  if(loc&&loc.approach){routeTo(loc).forEach(q=>pts.push([X(q[0]),Z(q[1])])); startGuide(pts,[X(loc.box[0]),Z(loc.box[1])]);}
   else startGuide(pts,null);
 }
 function exitWalk(){ if(!walk.on) return; walk.on=false; walk.guide=null; controls.enabled=true; view.classList.remove('walk'); $('m3-walk').setAttribute('aria-pressed',false);
